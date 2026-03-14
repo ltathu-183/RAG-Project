@@ -1,3 +1,15 @@
+# Không cho phép up dữ liệu nghiên cứu
+data/*.pdf
+data/*.txt
+
+# Không cho phép up bộ nhớ Vector (vì nó chứa thông tin từ PDF)
+vector_db/
+
+# Không cho phép up môi trường ảo và file tạm
+__pycache__/
+.env
+venv/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
