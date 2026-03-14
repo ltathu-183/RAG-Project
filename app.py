@@ -66,8 +66,8 @@ with st.sidebar:
             st.write("Chưa có tài liệu")
     st.markdown("---")
     temp = st.slider("Độ sáng tạo (Temperature)", 0.0, 1.0, 0.1)
-    top_k_initial = st.number_input("Số đoạn tìm kiếm sơ bộ", 5, 20, 10)
-    top_n_rerank = st.number_input("Số đoạn sau khi Re-rank", 1, 5, 3)
+    top_k_initial = st.number_input("Số đoạn tìm kiếm sơ bộ", 5, 20, 20)
+    top_n_rerank = st.number_input("Số đoạn sau khi Re-rank", 1, 10, 8)
 
     st.markdown("---")
     if st.button("📊 Nhật ký Đánh giá (Logs)"):
