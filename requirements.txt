@@ -10,3 +10,18 @@ faiss-cpu>=1.8.0
 sentence-transformers>=2.6.1
 unstructured[pdf]>=0.12.6
 python-dotenv>=1.0.1
+llama-cpp-python>=0.2.77
+rank-bm25>=0.2.2
+torch>=2.1.0
+transformers>=4.36.0
+
+# New dependencies for RAG upgrades
+ragas>=0.1.0
+datasets>=2.18.0
+mlflow>=2.10.0
+openpyxl>=3.1.0
+
+# API dependencies
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
