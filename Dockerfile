@@ -1,48 +1,25 @@
-# Multi-stage build untuk optimasi image size
-FROM python:3.10-slim as builder
-
-# Install system dependencies untuk build
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    curl \
-    software-properties-common \
-    && rm -rf /var/lib/apt/lists/*
+FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install Python dependencies
+# Cài system deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy & cài dependencies (tận dụng cache layer)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Production stage
-FROM python:3.10-slim
-
-# Install runtime dependencies only
-RUN apt-get update && apt-get install -y \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /app
-
-# Copy dependencies dari builder stage
-COPY --from=builder /usr/local/lib/python3.10/site-packages /usr/local/lib/python3.10/site-packages
-COPY --from=builder /usr/local/bin /usr/local/bin
-
-# Copy application code
+# Copy code
 COPY . .
 
-# Create non-root user untuk security
-RUN useradd --create-home --shell /bin/bash app \
-    && chown -R app:app /app
-USER app
+# Tạo thư mục runtime & phân quyền
+RUN mkdir -p data vector_db metadata logs && \
+    useradd -m appuser && chown -R appuser:appuser /app
+USER appuser
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8501/_stcore/health || exit 1
+EXPOSE 8000
 
-EXPOSE 8501
-
-# Graceful shutdown signal
-STOPSIGNAL SIGTERM
-
-CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+# Chạy uvicorn (KHÔNG dùng streamlit, KHÔNG dùng gunicorn --workers >1 vì FAISS không thread-safe)
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "info"]

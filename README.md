@@ -1,345 +1,508 @@
-# 🚀 AI Research Assistant – Offline RAG System
+# Enterprise RAG Ingestion & Retrieval Pipeline
 
-A **local Retrieval-Augmented Generation (RAG) system** designed for secure document intelligence and research assistance.  
-The system enables users to **upload PDF documents and ask questions**, with answers generated using a **local LLM** and **semantic document retrieval**.
+## Overview
 
-The entire pipeline runs **offline**, ensuring **data privacy, zero API costs, and reproducible deployment**.
+This backend RAG system is designed for asynchronous ingestion, incremental indexing, and stable retrieval workflows.
 
----
+The architecture focuses on operational reliability:
 
-# 📚 Project Overview
+* crash recovery
+* atomic persistence
+* idempotent ingestion
+* offline-first embeddings
+* non-blocking processing
+* graceful lifecycle handling
 
-This project implements an **end-to-end RAG architecture** that integrates:
-
-- Document ingestion and parsing
-- Text chunking and embedding generation
-- Semantic vector search
-- Re-ranking for improved retrieval accuracy
-- Local LLM inference
-- Interactive user interface
-- System logging and evaluation
-
-The system is designed to **reduce hallucinations and improve answer relevance** by grounding LLM responses in retrieved document context.
+The system is suitable for internal deployments, production pilots, and startup-scale workloads.
 
 ---
 
-# 🧠 System Architecture
+# System Architecture
+````markdown
+# System Architecture
 
-The RAG pipeline consists of the following stages:
+```mermaid
+flowchart TD
 
+    %% =========================
+    %% Upload & Ingestion Layer
+    %% =========================
+
+    A[Client] --> B[POST /documents/upload]
+
+    B --> C[Async File Persistence]
+
+    C --> C1[Save File to Disk]
+    C --> C2[Register Metadata in SQLite]
+    C --> C3[Immediate API Response]
+
+    C --> D[Atomic Queue Manager]
+
+    D --> D1[JSON Persistent Queue]
+    D --> D2[Semaphore Event Wakeup]
+    D --> D3[Retry + Backoff Policy]
+
+    %% =========================
+    %% Worker Processing Layer
+    %% =========================
+
+    D --> E[Async Worker Pool]
+
+    E --> E1[Stream File]
+    E1 --> E2[Chunk Documents]
+    E2 --> E3[Generate Local Embeddings]
+    E3 --> E4[Batch Vector Accumulation]
+
+    %% =========================
+    %% Vector Storage Layer
+    %% =========================
+
+    E4 --> F[FAISS Vector Index]
+
+    F --> F1[Snapshot Versioning]
+    F --> F2[Atomic Pointer Swap]
+    F --> F3[Crash-Safe Persistence]
+
+    %% =========================
+    %% Metadata Layer
+    %% =========================
+
+    F --> G[SQLite Metadata Store]
+
+    G --> G1[Document State Tracking]
+    G --> G2[Soft Delete Management]
+    G --> G3[Recovery Coordination]
+
+    %% =========================
+    %% Retrieval Pipeline
+    %% =========================
+
+    H[Client Query] --> I[POST /chat]
+
+    I --> J[FAISS Similarity Search]
+
+    J --> K[Score Threshold Filtering]
+
+    K --> L[Context Assembly]
+
+    L --> M[LLM Generation]
+
+    M --> N[Response]
 ```
-User Question
-      │
-      ▼
-Vector Search (FAISS)
-      │
-      ▼
-Initial Document Retrieval (Top-K)
-      │
-      ▼
-Re-ranking (Cross-Encoder)
-      │
-      ▼
-Context Construction
-      │
-      ▼
-Local LLM Generation (Llama 3)
-      │
-      ▼
-Final Answer + Source Documents
-```
+````
+
 
 ---
 
-# 📥 Document Ingestion Pipeline
+# Detailed Ingestion Flow
 
-The ingestion pipeline processes raw PDF files and prepares them for retrieval.
+## 1. Upload Stage
 
-### Steps
+Uploaded files are written asynchronously to disk while metadata is immediately synchronized into SQLite. Processing task is inserted into the persistent queue
 
-1. Load PDF documents
-2. Parse document layout
-3. Extract text
-4. Split documents into chunks
-5. Generate embeddings
-6. Store embeddings in a vector database
+The API returns a response instantly without waiting for indexing completion.
 
-Libraries used:
+This architecture prevents long-running indexing operations from blocking API responsiveness.
 
-- LangChain
-- Unstructured
-- FAISS
+## 2. Queue Management
 
-Example workflow:
-
-```python
-loader = UnstructuredPDFLoader(file_path)
-documents = loader.load()
-
-chunks = text_splitter.split_documents(documents)
-
-vector_db = FAISS.from_documents(chunks, embedding_model)
-```
-
----
-
-# 🔎 Semantic Retrieval
-
-Semantic search is implemented using **vector embeddings** stored in FAISS.
-
-Steps:
-
-1. Convert user query into embedding
-2. Perform nearest neighbor search
-3. Retrieve Top-K relevant chunks
-
-```
-similarity_search(query, k=top_k)
-```
-
-These chunks form the **initial context candidates**.
-
----
-
-# 🎯 Re-ranking (Precision Optimization)
-
-Initial retrieval results are refined using **cross-encoder re-ranking**.
-
-Purpose:
-
-- Improve relevance
-- Reduce hallucinations
-- Select the most informative context
-
-Workflow:
-
-```
-Initial Top-K Results
-        │
-        ▼
-Cross-Encoder Scoring
-        │
-        ▼
-Top-N Re-ranked Documents
-```
-
-Re-ranking score example:
-
-```
-re_rank_score ∈ [0,1]
-```
-
-Only the **highest scoring chunks** are passed to the language model.
-
----
-
-# 🤖 Local LLM Inference
-
-The system generates answers using a **locally deployed large language model**.
-
-Model:
-
-```
-Llama 3
-```
-
-Deployment:
-
-```
-Ollama
-```
-
-Advantages:
-
-- Fully offline inference
-- No API costs
-- Sensitive documents remain local
-- Reproducible environment
-
-Prompt template:
-
-```
-SYSTEM:
-Use ONLY the provided context to answer the question.
-
-CONTEXT:
-{retrieved_documents}
-
-QUESTION:
-{user_query}
-
-ANSWER:
-```
-
----
-
-# 🖥 Interactive User Interface
-
-A **Streamlit dashboard** provides an interface for:
-
-- Uploading documents
-- Asking questions
-- Viewing AI responses
-- Inspecting retrieved document sources
-- Monitoring retrieval scores
+The ingestion queue is implemented as an atomic JSON-based queue coordinated with `asyncio.Semaphore`.
 
 Features:
 
-- Chat-style interface
-- Source transparency
-- Retrieval debugging
-- Re-rank score display
+* lost-wakeup prevention
+* exponential retry backoff
+* non-blocking queue progression
+* crash-safe persistence
 
 ---
 
-# 📊 System Evaluation
+## 3. Worker Pool
 
-The system includes **logging and evaluation tools** to monitor performance.
+Multiple asynchronous workers process documents concurrently.
 
-Metrics tracked:
+Key characteristics:
 
-- Retrieval logs
-- Re-rank scores
-- Query latency
-- LLM response time
-
-Example logged fields:
-
-```
-query
-retrieved_documents
-rerank_scores
-response
-processing_time
-model_used
-```
-
-A **Gold Dataset** in **RAG_Evaluation.xlsx** is used to benchmark system accuracy.
-The final evaluation is saved in Evaluation_Report_Pro.xlsx with an average score of 4.0
----
-
-# ⚙️ Configuration Parameters
-
-Several parameters control the RAG system behavior.
-
-| Parameter | Description |
-|----------|-------------|
-| Temperature | LLM creativity level |
-| top_k_initial | number of retrieved chunks |
-| top_n_rerank | number of chunks after re-ranking |
-
-Example configuration:
-
-```
-Temperature: 0.1
-Top-K Retrieval: 10
-Top-N Re-rank: 3
-```
+* streaming page/chunk processing
+* stable memory consumption
+* batch accumulation (`100 chunks/batch`)
+* reduced lock contention
 
 ---
 
-# 📦 Deployment
+## 4. Vector Indexing
 
-The system is containerized using **Docker** for reproducible deployment.
+Embeddings are generated locally using `HuggingFaceEmbeddings`.
 
-Example workflow:
+FAISS persistence uses snapshot versioning:
 
+```text
+vector_db/
+├── current -> _v12/
+├── _v11/
+└── _v12/
 ```
-docker build -t rag-ai .
-docker run -p 8501:8501 rag-ai
-```
 
-Benefits:
-
-- consistent runtime environment
-- simplified setup
-- portable deployment
+Index updates use atomic pointer swaps to prevent corruption during crashes or power loss.
 
 ---
 
-# 🧰 Technology Stack
+## 5. Metadata Layer
 
-Core technologies used:
+SQLite WAL mode is used for operational metadata tracking.
 
-### AI / ML
+Tracked entities include:
 
-- LangChain
-- FAISS
-- Cross-Encoder Re-ranking
-- Llama 3
+* `doc_id`
+* ingestion state
+* retry state
+* soft-delete state
+* indexing timestamps
 
-### Backend
-
-- FastAPI
-
-### Interface
-
-- Streamlit
-
-### Document Processing
-
-- Unstructured
-- PDF parsing
-
-### Infrastructure
-
-- Docker
-- Python
+Metadata remains fully isolated from the vector storage layer.
 
 ---
 
-# 📂 Project Structure
+## 6. Graceful Shutdown
 
+Shutdown behavior includes:
+
+* draining active workers
+* flushing pending batches
+* persisting FAISS snapshots
+* safely cancelling background tasks
+
+This prevents data loss during deployment restarts or container termination.
+
+---
+
+# Core Features
+
+## Local Offline Embeddings
+
+The system does not depend on OpenAI or Gemini embedding APIs.
+
+Advantages:
+
+* predictable latency
+* no quota limitations
+* lower operational cost
+* fully offline deployment support
+
+---
+
+## Automatic Crash Recovery
+
+During startup:
+
+```python
+recover_orphaned_tasks()
 ```
-rag-ai-assistant/
+
+Any document stuck in `processing` state is automatically returned to `pending`.
+
+---
+
+## Atomic Persistence
+
+FAISS updates use:
+
+* snapshot versioning
+* atomic filesystem replacement (`os.replace`)
+* immutable snapshot directories
+
+This guarantees consistency even during unexpected shutdowns.
+
+---
+
+## Idempotent Ingestion
+
+Document identity:
+
+```python
+doc_id = sha256(content)
+```
+
+Duplicate uploads do not create duplicated vector entries.
+
+---
+
+## Non-Blocking Architecture
+
+The ingestion system is fully asynchronous:
+
+* streaming IO
+* event-driven workers
+* batched indexing
+* async file handling
+
+The event loop remains responsive under load.
+
+---
+
+## Retrieval Quality Control
+
+Retrieval quality is improved using:
+
+* score threshold filtering
+* metadata-based soft-delete exclusion
+* chunk relevance filtering
+
+This reduces noisy context and hallucination risk.
+
+---
+
+## Graceful Lifecycle Handling
+
+The application safely handles:
+
+* `SIGTERM`
+* deployment restarts
+* container shutdowns
+* interrupted indexing sessions
+
+---
+
+# Local Development Setup
+
+## Clone Repository
+
+```bash
+git clone <repo-url>
+cd rag-project
+```
+
+---
+
+## Create Virtual Environment
+
+### Linux / macOS
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Configure Environment
+
+```bash
+cp .env.example .env
+```
+
+Update the required environment variables before starting the application.
+
+---
+
+## Start Development Server
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Swagger documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+# Environment Configuration
+
+| Variable                 | Default                                                       | Description                              |
+| ------------------------ | ------------------------------------------------------------- | ---------------------------------------- |
+| `DEBUG`                  | `False`                                                       | Enable debug logging and permissive CORS |
+| `EMBEDDING_MODEL`        | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Local embedding model                    |
+| `EMBEDDING_DEVICE`       | `cpu`                                                         | `cpu` or `cuda`                          |
+| `CHUNK_SIZE`             | `1000`                                                        | Text chunk size                          |
+| `CHUNK_OVERLAP`          | `200`                                                         | Chunk overlap size                       |
+| `WORKER_MAX_CONCURRENCY` | `2`                                                           | Number of ingestion workers              |
+| `MAX_RETRIES`            | `3`                                                           | Maximum retry attempts                   |
+| `SCORE_THRESHOLD`        | `0.75`                                                        | Similarity filtering threshold           |
+| `GEMINI_API_KEY`         | `""`                                                          | Used only for `/chat` generation         |
+
+---
+
+# API Endpoints
+
+| Method | Endpoint                   | Description                    |
+| ------ | -------------------------- | ------------------------------ |
+| `GET`  | `/api/v1/health`           | System health check            |
+| `GET`  | `/api/v1/documents`        | List uploaded documents        |
+| `POST` | `/api/v1/documents/upload` | Upload PDF/TXT documents       |
+| `GET`  | `/api/v1/documents/stats`  | Queue and ingestion statistics |
+| `POST` | `/api/v1/chat`             | RAG retrieval + LLM generation |
+
+---
+
+# Docker Deployment
+
+## Build and Start
+
+```bash
+docker compose up -d --build
+```
+
+---
+
+## View Logs
+
+```bash
+docker compose logs -f rag-api
+```
+
+---
+
+## Stop Containers
+
+```bash
+docker compose down
+```
+
+Persistent mounted volumes:
+
+```text
+data/
+vector_db/
+metadata/
+logs/
+```
+
+Data remains intact across container restarts.
+
+---
+
+# Operational Reliability
+
+## Crash Recovery
+
+If the server terminates unexpectedly:
+
+* queued tasks are restored automatically
+* interrupted files return to `pending`
+* workers resume processing after restart
+
+---
+
+## Consistency Guarantees
+
+SQLite metadata and FAISS snapshots are synchronized using shared `doc_id` references.
+
+Idempotency guarantees prevent duplicate chunks during retries.
+
+---
+
+## Scalability
+
+Current architecture is optimized for:
+
+* fewer than 5,000 files
+* fewer than 100 uploads/day
+
+Migration paths:
+
+| Current    | Future Scale               |
+| ---------- | -------------------------- |
+| JSON Queue | Redis Streams              |
+| FAISS      | Qdrant / Weaviate          |
+| SQLite WAL | Distributed Metadata Store |
+
+Business logic remains unchanged during migration.
+
+---
+
+## Memory Stability
+
+Streaming ingestion and batched indexing maintain predictable memory usage.
+
+The system never loads the entire dataset into memory simultaneously.
+
+---
+
+# Project Structure
+
+```text
+app/
+├── api/
+│   ├── deps.py
+│   └── v1/
+│       └── endpoints/
+│           ├── documents.py
+│           ├── health.py
+│           └── chat.py
 │
-├── app.py
-├── api.py
+├── core/
+│   ├── config.py
+│   ├── logger.py
+│   ├── metadata_db.py
+│   └── queue_manager.py
 │
-├── data/
-│   └── pdf_documents
+├── services/
+│   ├── document_service.py
+│   ├── vector_service.py
+│   └── llm_service.py
 │
-├── scripts/
-│   ├── data_loader.py
-│   ├── vector_store.py
-│   ├── re_ranker.py
-│   └── logger.py
+├── workers/
+│   └── document_worker.py
 │
-├── vector_db/
-│   └── db_faiss
-│
-├── Dockerfile
-├── requirements.txt
-│
-└── README.md
+└── main.py
+
+data/          # Uploaded files
+vector_db/     # FAISS snapshots
+metadata/      # SQLite metadata
+logs/          # Application logs
 ```
 
 ---
 
-# 🚀 Key Concepts Demonstrated
+# Technical Notes
 
-This project demonstrates experience with:
+* FAISS does not efficiently support physical deletion.
+  The system uses metadata-driven soft delete filtering.
 
-- Retrieval-Augmented Generation (RAG)
-- Vector search and embeddings
-- Semantic document retrieval
-- Re-ranking for LLM accuracy
-- Local LLM deployment
-- LLM prompt engineering
-- AI system evaluation
-- Interactive ML applications
-- Containerized AI deployment
+* Snapshot versioning retains the latest two index versions.
+  Older snapshots are cleaned automatically.
+
+* `doc_id` is generated from chunk content and file hash.
+
+* Embedding batch size (`32`) is optimized for CPU inference workloads.
+
+* The current queue implementation is suitable for pilot-scale workloads.
+  Large-scale production systems should migrate to Redis Streams or a native WAL queue.
 
 ---
 
-# 🔮 Possible Improvements
+# Design Principles
 
-Future development directions include:
+The system is designed around:
 
-- hybrid search (BM25 + embeddings)
-- advanced chunking strategies
-- document layout-aware parsing
-- vector database scaling
-- automated evaluation pipelines
-- multi-document reasoning
-- support for additional file formats
+* operational stability
+* fault tolerance
+* separation of concerns
+* deterministic recovery
+* maintainable architecture
+* incremental scalability
+
+Suitable deployment targets include:
+
+* internal AI platforms
+* enterprise knowledge systems
+* private on-premise deployments
+* offline RAG infrastructure
