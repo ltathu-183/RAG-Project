@@ -18,8 +18,6 @@ The system is suitable for internal deployments, production pilots, and startup-
 ---
 
 # System Architecture
-````markdown
-# System Architecture
 
 ```mermaid
 flowchart TD
