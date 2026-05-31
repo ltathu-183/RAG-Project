@@ -101,6 +101,22 @@ flowchart TD
 
 ---
 
+## Architectural Decisions & Model Selection
+
+### 1. Local Offline Embedding Model
+* **Model:** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (~420MB)
+* **Justification:** Chosen for its lightweight footprint, making it ideal for **CPU-only** inference in local or containerized enterprise environments. It provides robust multilingual support (English/Vietnamese), critical for handling mixed-language corporate documentation without relying on external API quotas or incurring variable costs.
+
+### 2. Local Vector Storage
+* **Engine:** FAISS (Facebook AI Similarity Search)
+* **Justification:** At the target scale (<5,000 documents), a dedicated, distributed vector database (like Milvus or Qdrant) introduces unnecessary network overhead, configuration complexity, and resource costs. FAISS operates as a fast, file-based, in-memory index with sub-millisecond retrieval latencies at this scale.
+
+### 3. Generation Layer
+* **Engine:** Gemini API (e.g., Gemini 1.5 Flash)
+* **Justification:** A hybrid approach was chosen: keep sensitive data ingestion and retrieval strictly localized for maximum privacy, but offload text synthesis to Gemini. This leverages its expansive context window and high reasoning capability, minimizing hallucinations far better than a small 8B local LLM running inefficiently on host CPUs.
+
+---
+
 # Detailed Ingestion Flow
 
 ## 1. Upload Stage
