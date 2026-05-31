@@ -17,6 +17,16 @@ The system is suitable for internal deployments, production pilots, and startup-
 
 ---
 
+## System Scope & Constraints
+
+* **Input/Output Format:** The system operates strictly on a **Text-in / Text-out** model. The chatbot interface accepts plain text queries and returns text responses structured in Markdown.
+* **Document Processing Scope:** 
+  * Supported: Text-based PDFs (digitally native documents with selectable text) and standard `.txt` files.
+  * Not Supported: Scanned PDFs, images, and audio/video files. The system currently lacks an OCR (Optical Character Recognition) engine.
+* **Session State:** The `/chat` endpoint is **Stateless**. Each request is handled independently; multi-turn conversation memory is currently not persisted in the database.
+
+---
+
 # System Architecture
 
 ```mermaid
