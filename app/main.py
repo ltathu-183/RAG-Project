@@ -8,6 +8,7 @@ from app.api.deps import get_queue_manager, get_vector_service, get_document_ser
 from app.workers.document_worker import DocumentWorker
 from app.api.v1.endpoints import documents, health
 from app.api.v1.endpoints import chat
+from app.observability.prometheus_middleware import PrometheusMiddleware, get_metrics
 
 settings = get_settings()
 
@@ -39,11 +40,21 @@ async def lifespan(app: FastAPI):
         logger.info("Shutdown complete")
 
 app = FastAPI(title=settings.APP_NAME, version=settings.VERSION, lifespan=lifespan)
+
+# Add Prometheus middleware for metrics collection
+app.add_middleware(PrometheusMiddleware)
+
 app.add_middleware(CORSMiddleware, allow_origins=settings.CORS_ORIGINS if not settings.DEBUG else ["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 app.include_router(documents.router, prefix=f"{settings.API_PREFIX}/documents", tags=["Documents"])
 app.include_router(health.router, prefix=f"{settings.API_PREFIX}/health", tags=["Health"])
 app.include_router(chat.router, prefix=f"{settings.API_PREFIX}/chat", tags=["Chat"])
+
+# Prometheus metrics endpoint
+@app.get("/metrics")
+async def metrics():
+    """Prometheus metrics endpoint"""
+    return get_metrics()
 
 @app.get("/")
 async def root(): return {"name": settings.APP_NAME, "version": settings.VERSION, "status": "running"}
