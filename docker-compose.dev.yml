@@ -1,0 +1,47 @@
+version: '3.8'
+
+# ─────────────────────────────────────────────
+# Development overrides
+# Extends docker-compose.yml for local work:
+#   - Hot-reload via code mount
+#   - DEBUG mode on
+#   - No healthcheck wait on startup
+#   - Relaxed restart policy
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# ─────────────────────────────────────────────
+
+services:
+
+  rag-api:
+    build:
+      # Rebuild on every up so code changes are always picked up
+      target: development
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --log-level debug
+    environment:
+      - DEBUG=true
+    volumes:
+      # Mount source so --reload picks up changes without rebuilding
+      - .:/app
+    # Don't wait for observability stack in dev — start immediately
+    depends_on:
+      - prometheus
+      - grafana
+      - mlflow
+    restart: "no"
+
+  # Lighter resource limits for local machines
+  prometheus:
+    restart: "no"
+
+  grafana:
+    restart: "no"
+
+  mlflow:
+    restart: "no"

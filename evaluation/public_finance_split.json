@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256(query_id) first 32 bits modulo 10; 0-6 development, 7-9 final",
+  "counts": {
+    "('development', True)": 93,
+    "('final', True)": 37,
+    "('development', False)": 11,
+    "('final', False)": 9
+  },
+  "query_file_sha256": "9f197c5401a12a9df69c93f0bbea1e5e26376ede9167ecb25fbe88376da9f634"
+}

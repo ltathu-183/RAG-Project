@@ -1,0 +1,807 @@
+{
+  "status": "confirmatory_holdout_consumed",
+  "decision": "DEVELOPMENT GAIN PARTIALLY GENERALIZES — KEEP E5 WITH LIMITATIONS",
+  "frozen_manifest_sha256": "2ef9d9f655d120d0d381c54670ea04514ff22d8cbf0616cdf71848b0fc62c948",
+  "raw_artifact_sha256": {
+    "e5": "17e5cec3f27cc514a3eb12b964ddc7caf7dc331d7d91dd8e3c94434619947f31",
+    "baseline": "9dbf6bae89e304117fdea899632869b3b05ae08adf3bedf983eb02b0fbae940c"
+  },
+  "e5": {
+    "quality": {
+      "overall": {
+        "query_count": 74,
+        "answerable_count": 64,
+        "recall@1": 0.484375,
+        "recall@3": 0.6875,
+        "recall@5": 0.765625,
+        "recall@10": 0.84375,
+        "document_recall@1": 0.65625,
+        "document_recall@5": 0.84375,
+        "document_recall@10": 0.90625,
+        "mrr": 0.6021205357142857,
+        "ndcg@5": 0.6574478971181428
+      },
+      "language:en": {
+        "query_count": 38,
+        "answerable_count": 33,
+        "recall@1": 0.3333333333333333,
+        "recall@3": 0.5757575757575758,
+        "recall@5": 0.6666666666666666,
+        "recall@10": 0.7575757575757576,
+        "document_recall@1": 0.5151515151515151,
+        "document_recall@5": 0.7272727272727273,
+        "document_recall@10": 0.8484848484848485,
+        "mrr": 0.467965367965368,
+        "ndcg@5": 0.5294599434292492
+      },
+      "language:vi": {
+        "query_count": 36,
+        "answerable_count": 31,
+        "recall@1": 0.6451612903225806,
+        "recall@3": 0.8064516129032258,
+        "recall@5": 0.8709677419354839,
+        "recall@10": 0.9354838709677419,
+        "document_recall@1": 0.8064516129032258,
+        "document_recall@5": 0.967741935483871,
+        "document_recall@10": 0.967741935483871,
+        "mrr": 0.7449308755760369,
+        "ndcg@5": 0.7936931381418036
+      },
+      "query_type:ambiguous": {
+        "query_count": 4,
+        "answerable_count": 4,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 0.75,
+        "recall@10": 1.0,
+        "document_recall@1": 0.5,
+        "document_recall@5": 1.0,
+        "document_recall@10": 1.0,
+        "mrr": 0.6041666666666667,
+        "ndcg@5": 0.7016433990956823
+      },
+      "query_type:cross_lingual": {
+        "query_count": 12,
+        "answerable_count": 12,
+        "recall@1": 0.0,
+        "recall@3": 0.3333333333333333,
+        "recall@5": 0.4166666666666667,
+        "recall@10": 0.5833333333333334,
+        "document_recall@1": 0.08333333333333333,
+        "document_recall@5": 0.5,
+        "document_recall@10": 0.75,
+        "mrr": 0.18194444444444446,
+        "ndcg@5": 0.2827324383928644
+      },
+      "query_type:factual": {
+        "query_count": 6,
+        "answerable_count": 6,
+        "recall@1": 0.6666666666666666,
+        "recall@3": 0.8333333333333334,
+        "recall@5": 0.8333333333333334,
+        "recall@10": 0.8333333333333334,
+        "document_recall@1": 0.8333333333333334,
+        "document_recall@5": 0.8333333333333334,
+        "document_recall@10": 0.8333333333333334,
+        "mrr": 0.75,
+        "ndcg@5": 0.7718216255952429
+      },
+      "query_type:hard_negative": {
+        "query_count": 9,
+        "answerable_count": 9,
+        "recall@1": 0.7777777777777778,
+        "recall@3": 0.8888888888888888,
+        "recall@5": 0.8888888888888888,
+        "recall@10": 1.0,
+        "document_recall@1": 0.7777777777777778,
+        "document_recall@5": 1.0,
+        "document_recall@10": 1.0,
+        "mrr": 0.8492063492063492,
+        "ndcg@5": 0.8312527399006903
+      },
+      "query_type:paraphrase": {
+        "query_count": 5,
+        "answerable_count": 5,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "document_recall@1": 1.0,
+        "document_recall@5": 1.0,
+        "document_recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      "query_type:table": {
+        "query_count": 28,
+        "answerable_count": 28,
+        "recall@1": 0.4642857142857143,
+        "recall@3": 0.7142857142857143,
+        "recall@5": 0.8214285714285714,
+        "recall@10": 0.8571428571428571,
+        "document_recall@1": 0.7857142857142857,
+        "document_recall@5": 0.8928571428571429,
+        "document_recall@10": 0.9285714285714286,
+        "mrr": 0.5997448979591837,
+        "ndcg@5": 0.6701820766352273
+      },
+      "query_type:unanswerable": {
+        "query_count": 10,
+        "answerable_count": 0
+      }
+    },
+    "abstention": {
+      "threshold": 0.8610537052154541,
+      "answerable_coverage": 0.5625,
+      "false_rejection": 0.4375,
+      "correct_abstention": 1.0,
+      "false_acceptance": 0.0
+    },
+    "runtime": {
+      "cold_load_seconds": 3.332544599999892,
+      "corpus_encoding_seconds": 864.8686392,
+      "peak_rss_bytes": 2859466752,
+      "index_bytes": 5575680,
+      "query_embedding": {
+        "p50_ms": 89.13309999934427,
+        "p95_ms": 107.1202499996616,
+        "p99_ms": 123.82423199986077,
+        "n": 200
+      },
+      "faiss_search": {
+        "p50_ms": 0.6073499989724951,
+        "p95_ms": 0.7630699999936041,
+        "p99_ms": 0.8739920010157216,
+        "n": 200
+      },
+      "metadata_governance": {
+        "p50_ms": 0.025349999305035453,
+        "p95_ms": 0.031460000718652716,
+        "p99_ms": 0.04050300020026033,
+        "n": 200
+      },
+      "total_retrieval": {
+        "p50_ms": 89.73100000002887,
+        "p95_ms": 107.73763999995934,
+        "p99_ms": 124.66959299921653,
+        "n": 200
+      },
+      "machine": {
+        "os": "Windows-10-10.0.26200-SP0",
+        "python": "3.11.0",
+        "logical_cpus": 8,
+        "ram_bytes": 17019256832,
+        "torch": "2.2.2+cpu",
+        "faiss": "1.8.0"
+      }
+    }
+  },
+  "baseline": {
+    "quality": {
+      "overall": {
+        "query_count": 74,
+        "answerable_count": 64,
+        "recall@1": 0.203125,
+        "recall@3": 0.296875,
+        "recall@5": 0.40625,
+        "recall@10": 0.421875,
+        "document_recall@1": 0.46875,
+        "document_recall@5": 0.625,
+        "document_recall@10": 0.65625,
+        "mrr": 0.27057291666666666,
+        "ndcg@5": 0.3109242736042737
+      },
+      "language:en": {
+        "query_count": 38,
+        "answerable_count": 33,
+        "recall@1": 0.12121212121212122,
+        "recall@3": 0.15151515151515152,
+        "recall@5": 0.15151515151515152,
+        "recall@10": 0.15151515151515152,
+        "document_recall@1": 0.48484848484848486,
+        "document_recall@5": 0.5151515151515151,
+        "document_recall@10": 0.5454545454545454,
+        "mrr": 0.1313131313131313,
+        "ndcg@5": 0.14033120465368054
+      },
+      "language:vi": {
+        "query_count": 36,
+        "answerable_count": 31,
+        "recall@1": 0.2903225806451613,
+        "recall@3": 0.45161290322580644,
+        "recall@5": 0.6774193548387096,
+        "recall@10": 0.7096774193548387,
+        "document_recall@1": 0.45161290322580644,
+        "document_recall@5": 0.7419354838709677,
+        "document_recall@10": 0.7741935483870968,
+        "mrr": 0.4188172043010752,
+        "ndcg@5": 0.49252334700329226
+      },
+      "query_type:ambiguous": {
+        "query_count": 4,
+        "answerable_count": 4,
+        "recall@1": 0.25,
+        "recall@3": 0.5,
+        "recall@5": 0.75,
+        "recall@10": 0.75,
+        "document_recall@1": 0.25,
+        "document_recall@5": 0.75,
+        "document_recall@10": 0.75,
+        "mrr": 0.3958333333333333,
+        "ndcg@5": 0.4343125386140306
+      },
+      "query_type:cross_lingual": {
+        "query_count": 12,
+        "answerable_count": 12,
+        "recall@1": 0.0,
+        "recall@3": 0.08333333333333333,
+        "recall@5": 0.08333333333333333,
+        "recall@10": 0.08333333333333333,
+        "document_recall@1": 0.0,
+        "document_recall@5": 0.08333333333333333,
+        "document_recall@10": 0.16666666666666666,
+        "mrr": 0.027777777777777776,
+        "ndcg@5": 0.05257747946428812
+      },
+      "query_type:factual": {
+        "query_count": 6,
+        "answerable_count": 6,
+        "recall@1": 0.3333333333333333,
+        "recall@3": 0.3333333333333333,
+        "recall@5": 0.6666666666666666,
+        "recall@10": 0.6666666666666666,
+        "document_recall@1": 0.6666666666666666,
+        "document_recall@5": 0.6666666666666666,
+        "document_recall@10": 0.6666666666666666,
+        "mrr": 0.4083333333333334,
+        "ndcg@5": 0.48865706556921334
+      },
+      "query_type:hard_negative": {
+        "query_count": 9,
+        "answerable_count": 9,
+        "recall@1": 0.3333333333333333,
+        "recall@3": 0.5555555555555556,
+        "recall@5": 0.6666666666666666,
+        "recall@10": 0.7777777777777778,
+        "document_recall@1": 0.3333333333333333,
+        "document_recall@5": 0.6666666666666666,
+        "document_recall@10": 0.7777777777777778,
+        "mrr": 0.4722222222222222,
+        "ndcg@5": 0.5605713364297293
+      },
+      "query_type:paraphrase": {
+        "query_count": 5,
+        "answerable_count": 5,
+        "recall@1": 0.4,
+        "recall@3": 0.4,
+        "recall@5": 0.4,
+        "recall@10": 0.4,
+        "document_recall@1": 0.4,
+        "document_recall@5": 0.4,
+        "document_recall@10": 0.4,
+        "mrr": 0.4,
+        "ndcg@5": 0.4
+      },
+      "query_type:table": {
+        "query_count": 28,
+        "answerable_count": 28,
+        "recall@1": 0.17857142857142858,
+        "recall@3": 0.25,
+        "recall@5": 0.35714285714285715,
+        "recall@10": 0.35714285714285715,
+        "document_recall@1": 0.7142857142857143,
+        "document_recall@5": 0.8571428571428571,
+        "document_recall@10": 0.8571428571428571,
+        "mrr": 0.2392857142857143,
+        "ndcg@5": 0.26978175647725333
+      },
+      "query_type:unanswerable": {
+        "query_count": 10,
+        "answerable_count": 0
+      }
+    },
+    "abstention": {
+      "threshold": 0.6298156976699829,
+      "answerable_coverage": 0.703125,
+      "false_rejection": 0.296875,
+      "correct_abstention": 0.6,
+      "false_acceptance": 0.4
+    },
+    "runtime": {
+      "cold_load_seconds": 0.46150589999888325,
+      "corpus_encoding_seconds": 119.8320085000014,
+      "peak_rss_bytes": 845991936,
+      "index_bytes": 2787840,
+      "query_embedding": {
+        "p50_ms": 17.130600000200502,
+        "p95_ms": 20.88026000037643,
+        "p99_ms": 23.320940999492446,
+        "n": 200
+      },
+      "faiss_search": {
+        "p50_ms": 0.270950000412995,
+        "p95_ms": 0.34980499976882123,
+        "p99_ms": 0.40508699945348736,
+        "n": 200
+      },
+      "metadata_governance": {
+        "p50_ms": 0.018349999663769267,
+        "p95_ms": 0.026499999876250513,
+        "p99_ms": 0.032603000836388674,
+        "n": 200
+      },
+      "total_retrieval": {
+        "p50_ms": 17.46370000000752,
+        "p95_ms": 21.195769998939788,
+        "p99_ms": 23.637684999030167,
+        "n": 200
+      },
+      "machine": {
+        "os": "Windows-10-10.0.26200-SP0",
+        "python": "3.11.0",
+        "logical_cpus": 8,
+        "ram_bytes": 17019256832,
+        "torch": "2.2.2+cpu",
+        "faiss": "1.8.0"
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "overall": {
+      "paired_query_count": 64,
+      "resamples": 10000,
+      "seed": 20260825,
+      "recall@5": {
+        "difference": 0.359375,
+        "ci95": [
+          0.21875,
+          0.5
+        ]
+      },
+      "rr": {
+        "difference": 0.33154761904761904,
+        "ci95": [
+          0.21926990327380955,
+          0.4432691592261905
+        ]
+      }
+    },
+    "english": {
+      "paired_query_count": 33,
+      "resamples": 10000,
+      "seed": 20260825,
+      "recall@5": {
+        "difference": 0.5151515151515151,
+        "ci95": [
+          0.3333333333333333,
+          0.696969696969697
+        ]
+      },
+      "rr": {
+        "difference": 0.33665223665223665,
+        "ci95": [
+          0.21060064935064934,
+          0.4702020202020202
+        ]
+      },
+      "small_subgroup_caution": false
+    },
+    "vietnamese": {
+      "paired_query_count": 31,
+      "resamples": 10000,
+      "seed": 20260825,
+      "recall@5": {
+        "difference": 0.1935483870967742,
+        "ci95": [
+          -0.03225806451612903,
+          0.3870967741935484
+        ]
+      },
+      "rr": {
+        "difference": 0.32611367127496166,
+        "ci95": [
+          0.1344719662058372,
+          0.506989247311828
+        ]
+      },
+      "small_subgroup_caution": false
+    },
+    "cross_lingual": {
+      "paired_query_count": 12,
+      "resamples": 10000,
+      "seed": 20260825,
+      "recall@5": {
+        "difference": 0.3333333333333333,
+        "ci95": [
+          0.08333333333333333,
+          0.5833333333333334
+        ]
+      },
+      "rr": {
+        "difference": 0.15416666666666665,
+        "ci95": [
+          0.05555555555555555,
+          0.2652777777777778
+        ]
+      },
+      "small_subgroup_caution": true
+    }
+  },
+  "confirmation_gates": {
+    "overall_advantage_at_least_0.08": true,
+    "multilingual_gain": true,
+    "english_no_material_collapse": true,
+    "correct_abstention_at_least_0.80": true,
+    "false_acceptance_at_most_0.20": true,
+    "coverage_at_least_0.70": false,
+    "p95_at_most_500ms": true,
+    "peak_rss_at_most_8gib": true
+  },
+  "development_to_confirmation": {
+    "overall_recall@5": {
+      "development": 0.989247311827957,
+      "confirmation": 0.765625
+    },
+    "mrr": {
+      "development": 0.7960573476702508,
+      "confirmation": 0.6021205357142857
+    },
+    "vi_recall@5": {
+      "development": 1.0,
+      "confirmation": 0.8709677419354839
+    },
+    "cross_lingual_recall@5": {
+      "development": 1.0,
+      "confirmation": 0.4166666666666667
+    },
+    "en_recall@5": {
+      "development": 0.9863013698630136,
+      "confirmation": 0.6666666666666666
+    }
+  },
+  "transitions": {
+    "e5_only": 26,
+    "both_correct": 23,
+    "both_incorrect": 12,
+    "minilm_only": 3
+  },
+  "failure_category_counts": {
+    "cross-lingual mismatch": 7,
+    "same-document table row or year competition": 5,
+    "entity/year ambiguity": 1,
+    "numeric or year mismatch": 2
+  },
+  "e5_failures": [
+    {
+      "query_id": "confirm-007",
+      "query": "What exchange-rate approach did IMF directors describe as important against external shocks?",
+      "language": "en",
+      "query_type": "cross_lingual",
+      "category": "cross-lingual mismatch",
+      "expected_chunks": [
+        "confirm-imf-vn-2025-vi#c0000"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-wb-vn-2026-vi#c0000",
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-wb-vn-2026-vi#c0000",
+        "confirm-wb-vn-2026-en#c0000"
+      ],
+      "top_score": 0.7882897257804871
+    },
+    {
+      "query_id": "confirm-008",
+      "query": "Trong bảng chỉ tiêu IMF, tín dụng cho nền kinh tế năm 2024 tăng bao nhiêu?",
+      "language": "vi",
+      "query_type": "table",
+      "category": "same-document table row or year competition",
+      "expected_chunks": [
+        "confirm-imf-vn-2025-vi#c0001"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-mof-annual-2025#c0001",
+        "confirm-mof-annual-2025#c0001",
+        "confirm-imf-vn-2025-vi#c0000",
+        "confirm-mof-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0001"
+      ],
+      "top_score": 0.873685359954834
+    },
+    {
+      "query_id": "confirm-010",
+      "query": "What was Vietnam's end-period public and publicly guaranteed debt ratio in 2024?",
+      "language": "en",
+      "query_type": "cross_lingual",
+      "category": "cross-lingual mismatch",
+      "expected_chunks": [
+        "confirm-imf-vn-2025-vi#c0001"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-mof-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0000",
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-mof-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0001"
+      ],
+      "top_score": 0.8214485049247742
+    },
+    {
+      "query_id": "confirm-011",
+      "query": "What GDP per capita value does the IMF table give for Vietnam in 2024?",
+      "language": "en",
+      "query_type": "cross_lingual",
+      "category": "cross-lingual mismatch",
+      "expected_chunks": [
+        "confirm-imf-vn-2025-vi#c0001"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-imf-vn-2025-vi#c0000",
+        "confirm-mof-annual-2025#c0001",
+        "confirm-mof-annual-2025#c0001",
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-mof-annual-2025#c0000"
+      ],
+      "top_score": 0.8395407199859619
+    },
+    {
+      "query_id": "confirm-025",
+      "query": "Các ngân hàng phát hành bao nhiêu trái phiếu trong năm 2025 và tăng bao nhiêu so với 2024?",
+      "language": "vi",
+      "query_type": "table",
+      "category": "same-document table row or year competition",
+      "expected_chunks": [
+        "confirm-wb-macro-2026-vi#c0000"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-vst-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0007",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0006",
+        "confirm-mof-annual-2025#c0000"
+      ],
+      "top_score": 0.8928790092468262
+    },
+    {
+      "query_id": "confirm-026",
+      "query": "What share of 2025 bond issuance came from banks, according to the Vietnamese macro brief?",
+      "language": "en",
+      "query_type": "cross_lingual",
+      "category": "cross-lingual mismatch",
+      "expected_chunks": [
+        "confirm-wb-macro-2026-vi#c0000"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-mof-annual-2025#c0006",
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-vst-annual-2025#c0004"
+      ],
+      "top_score": 0.8185573220252991
+    },
+    {
+      "query_id": "confirm-027",
+      "query": "How many ministries and provinces remained after the administrative mergers described in the brief?",
+      "language": "en",
+      "query_type": "cross_lingual",
+      "category": "cross-lingual mismatch",
+      "expected_chunks": [
+        "confirm-wb-macro-2026-vi#c0000"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-wb-vn-2026-vi#c0000",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-vst-annual-2025#c0004",
+        "confirm-vst-annual-2025#c0003"
+      ],
+      "top_score": 0.7659044861793518
+    },
+    {
+      "query_id": "confirm-033",
+      "query": "Đến cuối tháng 9/2025, dư nợ trái phiếu Chính phủ đạt mức nào?",
+      "language": "vi",
+      "query_type": "ambiguous",
+      "category": "entity/year ambiguity",
+      "expected_chunks": [
+        "confirm-mof-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0003"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-vst-annual-2025#c0002",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0000",
+        "confirm-mof-annual-2025#c0000"
+      ],
+      "top_score": 0.8848739862442017
+    },
+    {
+      "query_id": "confirm-034",
+      "query": "What portion of central-government borrowing needs did 2021–2024 government bond issuance meet?",
+      "language": "en",
+      "query_type": "cross_lingual",
+      "category": "cross-lingual mismatch",
+      "expected_chunks": [
+        "confirm-mof-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0003"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-wb-vn-2026-vi#c0000",
+        "confirm-sec-cof#c0056",
+        "confirm-sec-cof#c0058",
+        "confirm-sec-cof#c0057"
+      ],
+      "top_score": 0.795403003692627
+    },
+    {
+      "query_id": "confirm-035",
+      "query": "What was the average government-bond issuance interest rate in 2024, and how much did it fall?",
+      "language": "en",
+      "query_type": "table",
+      "category": "same-document table row or year competition",
+      "expected_chunks": [
+        "confirm-mof-annual-2025#c0003"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-wb-vn-2026-vi#c0000",
+        "confirm-sec-schw#c0492",
+        "confirm-sec-schw#c0494",
+        "confirm-sec-schw#c0493"
+      ],
+      "top_score": 0.8349173069000244
+    },
+    {
+      "query_id": "confirm-037",
+      "query": "Which investor group held the largest share of outstanding government bonds at end-2024?",
+      "language": "en",
+      "query_type": "factual",
+      "category": "numeric or year mismatch",
+      "expected_chunks": [
+        "confirm-mof-annual-2025#c0004"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-sec-cof#c0417",
+        "confirm-sec-cof#c0419",
+        "confirm-sec-cof#c0447",
+        "confirm-sec-cof#c0418",
+        "confirm-sec-cof#c0420"
+      ],
+      "top_score": 0.7893587350845337
+    },
+    {
+      "query_id": "confirm-038",
+      "query": "What was the average private corporate-bond issuance rate in 2024 versus 2023?",
+      "language": "en",
+      "query_type": "hard_negative",
+      "category": "numeric or year mismatch",
+      "expected_chunks": [
+        "confirm-mof-annual-2025#c0005"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-sec-schw#c0492",
+        "confirm-mof-annual-2025#c0000",
+        "confirm-mof-annual-2025#c0001",
+        "confirm-sec-schw#c0494"
+      ],
+      "top_score": 0.808792233467102
+    },
+    {
+      "query_id": "confirm-039",
+      "query": "What shares of privately placed corporate bonds were held by domestic and foreign investors?",
+      "language": "en",
+      "query_type": "table",
+      "category": "same-document table row or year competition",
+      "expected_chunks": [
+        "confirm-mof-annual-2025#c0005"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-sec-cof#c0208",
+        "confirm-sec-cof#c0216",
+        "confirm-sec-cof#c0207",
+        "confirm-sec-cof#c0214",
+        "confirm-sec-cof#c0205"
+      ],
+      "top_score": 0.7640931010246277
+    },
+    {
+      "query_id": "confirm-040",
+      "query": "Thu ngân sách nhà nước năm 2025 qua Kho bạc đạt bao nhiêu và vượt dự toán thế nào?",
+      "language": "vi",
+      "query_type": "table",
+      "category": "same-document table row or year competition",
+      "expected_chunks": [
+        "confirm-vst-annual-2025#c0000"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-vst-annual-2025#c0001",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-vst-annual-2025#c0001",
+        "confirm-vst-annual-2025#c0001",
+        "confirm-vst-annual-2025#c0004"
+      ],
+      "top_score": 0.9042954444885254
+    },
+    {
+      "query_id": "confirm-050",
+      "query": "What percentage of organizational units was cut during the Treasury restructuring?",
+      "language": "en",
+      "query_type": "cross_lingual",
+      "category": "cross-lingual mismatch",
+      "expected_chunks": [
+        "confirm-vst-annual-2025#c0004",
+        "confirm-vst-annual-2025#c0005"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-wb-vn-2026-en#c0000",
+        "confirm-wb-vn-2026-vi#c0000",
+        "confirm-sec-cof#c0301",
+        "confirm-sec-cof#c0299",
+        "confirm-sec-cof#c0300"
+      ],
+      "top_score": 0.7803914546966553
+    }
+  ],
+  "minilm_only_wins": [
+    {
+      "query_id": "confirm-025",
+      "query": "Các ngân hàng phát hành bao nhiêu trái phiếu trong năm 2025 và tăng bao nhiêu so với 2024?",
+      "language": "vi",
+      "query_type": "table",
+      "category": "same-document table row or year competition",
+      "expected_chunks": [
+        "confirm-wb-macro-2026-vi#c0000"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-vst-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0007",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0006",
+        "confirm-mof-annual-2025#c0000"
+      ],
+      "top_score": 0.8928790092468262
+    },
+    {
+      "query_id": "confirm-033",
+      "query": "Đến cuối tháng 9/2025, dư nợ trái phiếu Chính phủ đạt mức nào?",
+      "language": "vi",
+      "query_type": "ambiguous",
+      "category": "entity/year ambiguity",
+      "expected_chunks": [
+        "confirm-mof-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0003"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-vst-annual-2025#c0002",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-mof-annual-2025#c0000",
+        "confirm-mof-annual-2025#c0000"
+      ],
+      "top_score": 0.8848739862442017
+    },
+    {
+      "query_id": "confirm-040",
+      "query": "Thu ngân sách nhà nước năm 2025 qua Kho bạc đạt bao nhiêu và vượt dự toán thế nào?",
+      "language": "vi",
+      "query_type": "table",
+      "category": "same-document table row or year competition",
+      "expected_chunks": [
+        "confirm-vst-annual-2025#c0000"
+      ],
+      "retrieved_parent_chunks_at_5": [
+        "confirm-vst-annual-2025#c0001",
+        "confirm-vst-annual-2025#c0002",
+        "confirm-vst-annual-2025#c0001",
+        "confirm-vst-annual-2025#c0001",
+        "confirm-vst-annual-2025#c0004"
+      ],
+      "top_score": 0.9042954444885254
+    }
+  ],
+  "development_restriction": "The confirmatory holdout has been consumed. Further embedding, chunking, threshold, reranking, or retrieval changes require genuinely new untouched evaluation data."
+}

@@ -1,0 +1,22 @@
+[
+    {
+        "question_id": "q_doc_01_chunk_01_0",
+        "question": "Theo Chính sách nghỉ phép năm 2026, nhân viên chính thức được hưởng bao nhiêu ngày nghỉ phép có hưởng lương mỗi năm?",
+        "source_chunk_id": "doc_01_chunk_01"
+    },
+    {
+        "question_id": "q_doc_01_chunk_01_1",
+        "question": "Một nhân viên đang trong thời gian thử việc có được hưởng quyền lợi nghỉ phép có hưởng lương theo Chính sách nghỉ phép năm 2026 không?",
+        "source_chunk_id": "doc_01_chunk_01"
+    },
+    {
+        "question_id": "q_doc_02_chunk_01_0",
+        "question": "Theo quy trình an toàn thông tin, kỹ sư phải thực hiện hành động gì trước khi truy cập hệ thống Production?",
+        "source_chunk_id": "doc_02_chunk_01"
+    },
+    {
+        "question_id": "q_doc_02_chunk_01_1",
+        "question": "Hành vi nào bị nghiêm cấm hoàn toàn liên quan đến tài khoản root?",
+        "source_chunk_id": "doc_02_chunk_01"
+    }
+]

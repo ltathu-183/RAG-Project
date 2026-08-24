@@ -1,0 +1,20 @@
+{
+  "status": "excluded_technical_infeasibility",
+  "model_key": "bge-m3",
+  "model_id": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "license": "mit",
+  "protocol": "symmetric_dense",
+  "query_transform": "identity",
+  "passage_transform": "identity",
+  "dimension": 1024,
+  "model_size_bytes": 2315486330,
+  "index_bytes_if_completed": 22003712,
+  "cold_load_seconds": 5.844587000001411,
+  "rss_after_load_bytes": 2767577088,
+  "completed_corpus_batches": 1,
+  "total_corpus_batches": 168,
+  "first_batch_seconds": 291.10,
+  "projected_corpus_encoding_seconds": 48904.8,
+  "reason": "The first 32-chunk CPU batch required 291.10 seconds with the documented 8192-token dense encoder. A linear projection is 13.6 hours for corpus encoding alone, before 500-query latency measurement. The run was stopped as unreliable under the fixed local-machine constraints; no retrieval-quality result was inspected or fabricated."
+}

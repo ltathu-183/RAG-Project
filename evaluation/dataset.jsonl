@@ -1,0 +1,125 @@
+{"id": "q01-1", "query": "Which team owns the travel reimbursement control?", "relevant_chunk_ids": ["policy-01#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q01-2", "query": "How many days must evidence for travel reimbursement be retained?", "relevant_chunk_ids": ["policy-01#0"], "answer": "8 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q01-3", "query": "What is the approval code for travel reimbursement?", "relevant_chunk_ids": ["policy-01#0"], "answer": "P01", "answerable": true, "provenance": "synthetic"}
+{"id": "q02-1", "query": "Which team owns the password rotation control?", "relevant_chunk_ids": ["policy-02#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q02-2", "query": "How many days must evidence for password rotation be retained?", "relevant_chunk_ids": ["policy-02#0"], "answer": "9 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q02-3", "query": "What is the approval code for password rotation?", "relevant_chunk_ids": ["policy-02#0"], "answer": "P02", "answerable": true, "provenance": "synthetic"}
+{"id": "q03-1", "query": "Which team owns the vendor onboarding control?", "relevant_chunk_ids": ["policy-03#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q03-2", "query": "How many days must evidence for vendor onboarding be retained?", "relevant_chunk_ids": ["policy-03#0"], "answer": "10 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q03-3", "query": "What is the approval code for vendor onboarding?", "relevant_chunk_ids": ["policy-03#0"], "answer": "P03", "answerable": true, "provenance": "synthetic"}
+{"id": "q04-1", "query": "Which team owns the data retention control?", "relevant_chunk_ids": ["policy-04#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q04-2", "query": "How many days must evidence for data retention be retained?", "relevant_chunk_ids": ["policy-04#0"], "answer": "11 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q04-3", "query": "What is the approval code for data retention?", "relevant_chunk_ids": ["policy-04#0"], "answer": "P04", "answerable": true, "provenance": "synthetic"}
+{"id": "q05-1", "query": "Which team owns the model validation control?", "relevant_chunk_ids": ["policy-05#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q05-2", "query": "How many days must evidence for model validation be retained?", "relevant_chunk_ids": ["policy-05#0"], "answer": "12 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q05-3", "query": "What is the approval code for model validation?", "relevant_chunk_ids": ["policy-05#0"], "answer": "P05", "answerable": true, "provenance": "synthetic"}
+{"id": "q06-1", "query": "Which team owns the incident escalation control?", "relevant_chunk_ids": ["policy-06#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q06-2", "query": "How many days must evidence for incident escalation be retained?", "relevant_chunk_ids": ["policy-06#0"], "answer": "13 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q06-3", "query": "What is the approval code for incident escalation?", "relevant_chunk_ids": ["policy-06#0"], "answer": "P06", "answerable": true, "provenance": "synthetic"}
+{"id": "q07-1", "query": "Which team owns the remote access control?", "relevant_chunk_ids": ["policy-07#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q07-2", "query": "How many days must evidence for remote access be retained?", "relevant_chunk_ids": ["policy-07#0"], "answer": "14 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q07-3", "query": "What is the approval code for remote access?", "relevant_chunk_ids": ["policy-07#0"], "answer": "P07", "answerable": true, "provenance": "synthetic"}
+{"id": "q08-1", "query": "Which team owns the expense approval control?", "relevant_chunk_ids": ["policy-08#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q08-2", "query": "How many days must evidence for expense approval be retained?", "relevant_chunk_ids": ["policy-08#0"], "answer": "15 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q08-3", "query": "What is the approval code for expense approval?", "relevant_chunk_ids": ["policy-08#0"], "answer": "P08", "answerable": true, "provenance": "synthetic"}
+{"id": "q09-1", "query": "Which team owns the customer complaints control?", "relevant_chunk_ids": ["policy-09#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q09-2", "query": "How many days must evidence for customer complaints be retained?", "relevant_chunk_ids": ["policy-09#0"], "answer": "16 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q09-3", "query": "What is the approval code for customer complaints?", "relevant_chunk_ids": ["policy-09#0"], "answer": "P09", "answerable": true, "provenance": "synthetic"}
+{"id": "q10-1", "query": "Which team owns the backup testing control?", "relevant_chunk_ids": ["policy-10#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q10-2", "query": "How many days must evidence for backup testing be retained?", "relevant_chunk_ids": ["policy-10#0"], "answer": "17 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q10-3", "query": "What is the approval code for backup testing?", "relevant_chunk_ids": ["policy-10#0"], "answer": "P10", "answerable": true, "provenance": "synthetic"}
+{"id": "q11-1", "query": "Which team owns the source code review control?", "relevant_chunk_ids": ["policy-11#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q11-2", "query": "How many days must evidence for source code review be retained?", "relevant_chunk_ids": ["policy-11#0"], "answer": "18 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q11-3", "query": "What is the approval code for source code review?", "relevant_chunk_ids": ["policy-11#0"], "answer": "P11", "answerable": true, "provenance": "synthetic"}
+{"id": "q12-1", "query": "Which team owns the leave requests control?", "relevant_chunk_ids": ["policy-12#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q12-2", "query": "How many days must evidence for leave requests be retained?", "relevant_chunk_ids": ["policy-12#0"], "answer": "19 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q12-3", "query": "What is the approval code for leave requests?", "relevant_chunk_ids": ["policy-12#0"], "answer": "P12", "answerable": true, "provenance": "synthetic"}
+{"id": "q13-1", "query": "Which team owns the records disposal control?", "relevant_chunk_ids": ["policy-13#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q13-2", "query": "How many days must evidence for records disposal be retained?", "relevant_chunk_ids": ["policy-13#0"], "answer": "20 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q13-3", "query": "What is the approval code for records disposal?", "relevant_chunk_ids": ["policy-13#0"], "answer": "P13", "answerable": true, "provenance": "synthetic"}
+{"id": "q14-1", "query": "Which team owns the third party risk control?", "relevant_chunk_ids": ["policy-14#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q14-2", "query": "How many days must evidence for third party risk be retained?", "relevant_chunk_ids": ["policy-14#0"], "answer": "21 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q14-3", "query": "What is the approval code for third party risk?", "relevant_chunk_ids": ["policy-14#0"], "answer": "P14", "answerable": true, "provenance": "synthetic"}
+{"id": "q15-1", "query": "Which team owns the access recertification control?", "relevant_chunk_ids": ["policy-15#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q15-2", "query": "How many days must evidence for access recertification be retained?", "relevant_chunk_ids": ["policy-15#0"], "answer": "22 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q15-3", "query": "What is the approval code for access recertification?", "relevant_chunk_ids": ["policy-15#0"], "answer": "P15", "answerable": true, "provenance": "synthetic"}
+{"id": "q16-1", "query": "Which team owns the change management control?", "relevant_chunk_ids": ["policy-16#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q16-2", "query": "How many days must evidence for change management be retained?", "relevant_chunk_ids": ["policy-16#0"], "answer": "23 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q16-3", "query": "What is the approval code for change management?", "relevant_chunk_ids": ["policy-16#0"], "answer": "P16", "answerable": true, "provenance": "synthetic"}
+{"id": "q17-1", "query": "Which team owns the fraud alerts control?", "relevant_chunk_ids": ["policy-17#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q17-2", "query": "How many days must evidence for fraud alerts be retained?", "relevant_chunk_ids": ["policy-17#0"], "answer": "24 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q17-3", "query": "What is the approval code for fraud alerts?", "relevant_chunk_ids": ["policy-17#0"], "answer": "P17", "answerable": true, "provenance": "synthetic"}
+{"id": "q18-1", "query": "Which team owns the business continuity control?", "relevant_chunk_ids": ["policy-18#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q18-2", "query": "How many days must evidence for business continuity be retained?", "relevant_chunk_ids": ["policy-18#0"], "answer": "25 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q18-3", "query": "What is the approval code for business continuity?", "relevant_chunk_ids": ["policy-18#0"], "answer": "P18", "answerable": true, "provenance": "synthetic"}
+{"id": "q19-1", "query": "Which team owns the encryption keys control?", "relevant_chunk_ids": ["policy-19#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q19-2", "query": "How many days must evidence for encryption keys be retained?", "relevant_chunk_ids": ["policy-19#0"], "answer": "26 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q19-3", "query": "What is the approval code for encryption keys?", "relevant_chunk_ids": ["policy-19#0"], "answer": "P19", "answerable": true, "provenance": "synthetic"}
+{"id": "q20-1", "query": "Which team owns the training completion control?", "relevant_chunk_ids": ["policy-20#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q20-2", "query": "How many days must evidence for training completion be retained?", "relevant_chunk_ids": ["policy-20#0"], "answer": "27 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q20-3", "query": "What is the approval code for training completion?", "relevant_chunk_ids": ["policy-20#0"], "answer": "P20", "answerable": true, "provenance": "synthetic"}
+{"id": "q21-1", "query": "Which team owns the procurement bids control?", "relevant_chunk_ids": ["policy-21#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q21-2", "query": "How many days must evidence for procurement bids be retained?", "relevant_chunk_ids": ["policy-21#0"], "answer": "28 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q21-3", "query": "What is the approval code for procurement bids?", "relevant_chunk_ids": ["policy-21#0"], "answer": "P21", "answerable": true, "provenance": "synthetic"}
+{"id": "q22-1", "query": "Which team owns the privacy requests control?", "relevant_chunk_ids": ["policy-22#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q22-2", "query": "How many days must evidence for privacy requests be retained?", "relevant_chunk_ids": ["policy-22#0"], "answer": "29 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q22-3", "query": "What is the approval code for privacy requests?", "relevant_chunk_ids": ["policy-22#0"], "answer": "P22", "answerable": true, "provenance": "synthetic"}
+{"id": "q23-1", "query": "Which team owns the security patches control?", "relevant_chunk_ids": ["policy-23#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q23-2", "query": "How many days must evidence for security patches be retained?", "relevant_chunk_ids": ["policy-23#0"], "answer": "30 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q23-3", "query": "What is the approval code for security patches?", "relevant_chunk_ids": ["policy-23#0"], "answer": "P23", "answerable": true, "provenance": "synthetic"}
+{"id": "q24-1", "query": "Which team owns the cash handling control?", "relevant_chunk_ids": ["policy-24#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q24-2", "query": "How many days must evidence for cash handling be retained?", "relevant_chunk_ids": ["policy-24#0"], "answer": "31 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q24-3", "query": "What is the approval code for cash handling?", "relevant_chunk_ids": ["policy-24#0"], "answer": "P24", "answerable": true, "provenance": "synthetic"}
+{"id": "q25-1", "query": "Which team owns the credit exceptions control?", "relevant_chunk_ids": ["policy-25#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q25-2", "query": "How many days must evidence for credit exceptions be retained?", "relevant_chunk_ids": ["policy-25#0"], "answer": "32 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q25-3", "query": "What is the approval code for credit exceptions?", "relevant_chunk_ids": ["policy-25#0"], "answer": "P25", "answerable": true, "provenance": "synthetic"}
+{"id": "q26-1", "query": "Which team owns the audit evidence control?", "relevant_chunk_ids": ["policy-26#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q26-2", "query": "How many days must evidence for audit evidence be retained?", "relevant_chunk_ids": ["policy-26#0"], "answer": "33 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q26-3", "query": "What is the approval code for audit evidence?", "relevant_chunk_ids": ["policy-26#0"], "answer": "P26", "answerable": true, "provenance": "synthetic"}
+{"id": "q27-1", "query": "Which team owns the conflict disclosure control?", "relevant_chunk_ids": ["policy-27#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q27-2", "query": "How many days must evidence for conflict disclosure be retained?", "relevant_chunk_ids": ["policy-27#0"], "answer": "34 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q27-3", "query": "What is the approval code for conflict disclosure?", "relevant_chunk_ids": ["policy-27#0"], "answer": "P27", "answerable": true, "provenance": "synthetic"}
+{"id": "q28-1", "query": "Which team owns the asset inventory control?", "relevant_chunk_ids": ["policy-28#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q28-2", "query": "How many days must evidence for asset inventory be retained?", "relevant_chunk_ids": ["policy-28#0"], "answer": "35 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q28-3", "query": "What is the approval code for asset inventory?", "relevant_chunk_ids": ["policy-28#0"], "answer": "P28", "answerable": true, "provenance": "synthetic"}
+{"id": "q29-1", "query": "Which team owns the email retention control?", "relevant_chunk_ids": ["policy-29#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q29-2", "query": "How many days must evidence for email retention be retained?", "relevant_chunk_ids": ["policy-29#0"], "answer": "36 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q29-3", "query": "What is the approval code for email retention?", "relevant_chunk_ids": ["policy-29#0"], "answer": "P29", "answerable": true, "provenance": "synthetic"}
+{"id": "q30-1", "query": "Which team owns the mobile devices control?", "relevant_chunk_ids": ["policy-30#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q30-2", "query": "How many days must evidence for mobile devices be retained?", "relevant_chunk_ids": ["policy-30#0"], "answer": "37 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q30-3", "query": "What is the approval code for mobile devices?", "relevant_chunk_ids": ["policy-30#0"], "answer": "P30", "answerable": true, "provenance": "synthetic"}
+{"id": "q31-1", "query": "Which team owns the meeting records control?", "relevant_chunk_ids": ["policy-31#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q31-2", "query": "How many days must evidence for meeting records be retained?", "relevant_chunk_ids": ["policy-31#0"], "answer": "38 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q31-3", "query": "What is the approval code for meeting records?", "relevant_chunk_ids": ["policy-31#0"], "answer": "P31", "answerable": true, "provenance": "synthetic"}
+{"id": "q32-1", "query": "Which team owns the software licenses control?", "relevant_chunk_ids": ["policy-32#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q32-2", "query": "How many days must evidence for software licenses be retained?", "relevant_chunk_ids": ["policy-32#0"], "answer": "39 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q32-3", "query": "What is the approval code for software licenses?", "relevant_chunk_ids": ["policy-32#0"], "answer": "P32", "answerable": true, "provenance": "synthetic"}
+{"id": "q33-1", "query": "Which team owns the risk acceptance control?", "relevant_chunk_ids": ["policy-33#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q33-2", "query": "How many days must evidence for risk acceptance be retained?", "relevant_chunk_ids": ["policy-33#0"], "answer": "40 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q33-3", "query": "What is the approval code for risk acceptance?", "relevant_chunk_ids": ["policy-33#0"], "answer": "P33", "answerable": true, "provenance": "synthetic"}
+{"id": "q34-1", "query": "Which team owns the data classification control?", "relevant_chunk_ids": ["policy-34#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q34-2", "query": "How many days must evidence for data classification be retained?", "relevant_chunk_ids": ["policy-34#0"], "answer": "41 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q34-3", "query": "What is the approval code for data classification?", "relevant_chunk_ids": ["policy-34#0"], "answer": "P34", "answerable": true, "provenance": "synthetic"}
+{"id": "q35-1", "query": "Which team owns the employee offboarding control?", "relevant_chunk_ids": ["policy-35#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q35-2", "query": "How many days must evidence for employee offboarding be retained?", "relevant_chunk_ids": ["policy-35#0"], "answer": "42 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q35-3", "query": "What is the approval code for employee offboarding?", "relevant_chunk_ids": ["policy-35#0"], "answer": "P35", "answerable": true, "provenance": "synthetic"}
+{"id": "q36-1", "query": "Which team owns the physical access control?", "relevant_chunk_ids": ["policy-36#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q36-2", "query": "How many days must evidence for physical access be retained?", "relevant_chunk_ids": ["policy-36#0"], "answer": "43 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q36-3", "query": "What is the approval code for physical access?", "relevant_chunk_ids": ["policy-36#0"], "answer": "P36", "answerable": true, "provenance": "synthetic"}
+{"id": "q37-1", "query": "Which team owns the quality assurance control?", "relevant_chunk_ids": ["policy-37#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q37-2", "query": "How many days must evidence for quality assurance be retained?", "relevant_chunk_ids": ["policy-37#0"], "answer": "44 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q37-3", "query": "What is the approval code for quality assurance?", "relevant_chunk_ids": ["policy-37#0"], "answer": "P37", "answerable": true, "provenance": "synthetic"}
+{"id": "q38-1", "query": "Which team owns the regulatory reports control?", "relevant_chunk_ids": ["policy-38#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q38-2", "query": "How many days must evidence for regulatory reports be retained?", "relevant_chunk_ids": ["policy-38#0"], "answer": "45 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q38-3", "query": "What is the approval code for regulatory reports?", "relevant_chunk_ids": ["policy-38#0"], "answer": "P38", "answerable": true, "provenance": "synthetic"}
+{"id": "q39-1", "query": "Which team owns the service outages control?", "relevant_chunk_ids": ["policy-39#0"], "answer": "risk", "answerable": true, "provenance": "synthetic"}
+{"id": "q39-2", "query": "How many days must evidence for service outages be retained?", "relevant_chunk_ids": ["policy-39#0"], "answer": "46 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q39-3", "query": "What is the approval code for service outages?", "relevant_chunk_ids": ["policy-39#0"], "answer": "P39", "answerable": true, "provenance": "synthetic"}
+{"id": "q40-1", "query": "Which team owns the document ownership control?", "relevant_chunk_ids": ["policy-40#0"], "answer": "operations", "answerable": true, "provenance": "synthetic"}
+{"id": "q40-2", "query": "How many days must evidence for document ownership be retained?", "relevant_chunk_ids": ["policy-40#0"], "answer": "47 days", "answerable": true, "provenance": "synthetic"}
+{"id": "q40-3", "query": "What is the approval code for document ownership?", "relevant_chunk_ids": ["policy-40#0"], "answer": "P40", "answerable": true, "provenance": "synthetic"}
+{"id": "u01", "query": "What is the mortgage interest rate?", "relevant_chunk_ids": [], "answer": null, "answerable": false, "provenance": "synthetic"}
+{"id": "u02", "query": "Who won last year's football league?", "relevant_chunk_ids": [], "answer": null, "answerable": false, "provenance": "synthetic"}
+{"id": "u03", "query": "What is the branch cash balance?", "relevant_chunk_ids": [], "answer": null, "answerable": false, "provenance": "synthetic"}
+{"id": "u04", "query": "Give the CEO's private phone number?", "relevant_chunk_ids": [], "answer": null, "answerable": false, "provenance": "synthetic"}
+{"id": "u05", "query": "What is tomorrow's exchange rate?", "relevant_chunk_ids": [], "answer": null, "answerable": false, "provenance": "synthetic"}

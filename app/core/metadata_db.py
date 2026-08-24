@@ -1,7 +1,7 @@
 import os
 import sqlite3
 import time
-from typing import List
+from typing import List, Optional
 from app.core.logger import logger
 
 
@@ -23,6 +23,13 @@ class MetadataStore:
             conn.executescript("""
                 CREATE TABLE IF NOT EXISTS documents (
                     filename TEXT PRIMARY KEY,
+                    document_id TEXT,
+                    content_hash TEXT,
+                    owner TEXT DEFAULT 'system',
+                    roles TEXT DEFAULT '["public"]',
+                    groups_json TEXT DEFAULT '[]',
+                    classification TEXT DEFAULT 'public',
+                    source TEXT,
                     status TEXT DEFAULT 'uploaded',
                     uploaded_at REAL,
                     processed_at REAL,
@@ -39,6 +46,16 @@ class MetadataStore:
                 CREATE INDEX IF NOT EXISTS idx_chunks_filename ON chunks(filename);
                 CREATE INDEX IF NOT EXISTS idx_chunks_deleted ON chunks(deleted_at);
             """)
+            existing = {row[1] for row in conn.execute("PRAGMA table_info(documents)")}
+            additions = {
+                "document_id": "TEXT", "content_hash": "TEXT", "owner": "TEXT DEFAULT 'system'",
+                "roles": "TEXT DEFAULT '[\"public\"]'", "groups_json": "TEXT DEFAULT '[]'",
+                "classification": "TEXT DEFAULT 'public'", "source": "TEXT"
+            }
+            for column, sql_type in additions.items():
+                if column not in existing:
+                    conn.execute(f"ALTER TABLE documents ADD COLUMN {column} {sql_type}")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_documents_hash ON documents(content_hash)")
         logger.info("✓ Metadata DB initialized (SQLite WAL)")
 
     def upsert_document(self, filename: str, status: str, error: str = None):
@@ -51,6 +68,48 @@ class MetadataStore:
                     error=excluded.error,
                     processed_at=CASE WHEN excluded.status='indexed' THEN ? ELSE processed_at END
             """, (filename, status, time.time(), error, time.time()))
+
+    def register_document(self, filename: str, document_id: str, content_hash: str,
+                          owner: str = "system", roles: Optional[List[str]] = None,
+                          groups: Optional[List[str]] = None, classification: str = "public",
+                          source: Optional[str] = None) -> bool:
+        """Register provenance and return False when the bytes were already indexed."""
+        import json
+        with self._get_conn() as conn:
+            duplicate = conn.execute(
+                "SELECT 1 FROM documents WHERE content_hash=? AND status='indexed' LIMIT 1", (content_hash,)
+            ).fetchone()
+            conn.execute("""
+                INSERT INTO documents
+                    (filename, document_id, content_hash, owner, roles, groups_json,
+                     classification, source, status, uploaded_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'uploaded', ?)
+                ON CONFLICT(filename) DO UPDATE SET
+                    document_id=excluded.document_id, content_hash=excluded.content_hash,
+                    owner=excluded.owner, roles=excluded.roles, groups_json=excluded.groups_json,
+                    classification=excluded.classification, source=excluded.source,
+                    status='uploaded', error=NULL
+            """, (filename, document_id, content_hash, owner, json.dumps(roles or ["public"]),
+                  json.dumps(groups or []), classification, source or filename, time.time()))
+            return duplicate is None
+
+    def get_document(self, filename: str) -> Optional[dict]:
+        import json
+        with self._get_conn() as conn:
+            row = conn.execute("SELECT * FROM documents WHERE filename=?", (filename,)).fetchone()
+            if not row:
+                return None
+            item = dict(row)
+            item["roles"] = json.loads(item.pop("roles") or "[]")
+            item["groups"] = json.loads(item.pop("groups_json") or "[]")
+            return item
+
+    def find_indexed_by_hash(self, content_hash: str) -> Optional[dict]:
+        with self._get_conn() as conn:
+            row = conn.execute(
+                "SELECT * FROM documents WHERE content_hash=? AND status='indexed' LIMIT 1", (content_hash,)
+            ).fetchone()
+            return dict(row) if row else None
 
     def record_chunk(self, doc_id: str, filename: str, content_hash: str):
         with self._get_conn() as conn:

@@ -1,0 +1,19 @@
+{
+  "stage": "development",
+  "confirmatory_status": "requires a newly constructed untouched holdout",
+  "model_key": "multilingual-e5-base",
+  "model_id": "intfloat/multilingual-e5-base",
+  "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "license": "mit",
+  "dimension": 768,
+  "query_transform": "query: <text>",
+  "passage_transform": "passage: <text>",
+  "chunk_size_words": 256,
+  "overlap_words": 64,
+  "top_k": 10,
+  "faiss_index": "IndexFlatIP",
+  "normalized": true,
+  "development_similarity_threshold": 0.8610537052154541,
+  "decision": "PROMOTE MULTILINGUAL-E5-BASE",
+  "governance_regression": "passed with real selected E5 embeddings and FAISS; see tests/test_neural_governance_regression.py"
+}

@@ -1,0 +1,118 @@
+{
+  "all-minilm": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimension": 384,
+    "model_size_bytes": 91578415,
+    "index_bytes": 8251392,
+    "cold_load_seconds": 1.5103116000000227,
+    "corpus_encoding_seconds": 392.7394552999999,
+    "corpus_chunks_per_second": 13.678279397460887,
+    "initial_rss_bytes": 268730368,
+    "peak_rss_bytes": 839385088,
+    "latency": {
+      "query_embedding": {
+        "p50_ms": 23.247600000104285,
+        "p95_ms": 42.26931999992295,
+        "p99_ms": 105.02844500022537,
+        "n": 500
+      },
+      "faiss_search": {
+        "p50_ms": 0.8864000001267414,
+        "p95_ms": 1.2745399999175788,
+        "p99_ms": 1.8434900000102057,
+        "n": 500
+      },
+      "total_retrieval": {
+        "p50_ms": 24.103950000153418,
+        "p95_ms": 43.93834000022703,
+        "p99_ms": 106.94523300000118,
+        "n": 500
+      }
+    }
+  },
+  "multilingual-minilm": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "dimension": 384,
+    "model_size_bytes": 499562317,
+    "index_bytes": 8251392,
+    "cold_load_seconds": 1.8981087000001935,
+    "corpus_encoding_seconds": 394.8216381000002,
+    "corpus_chunks_per_second": 13.60614384219586,
+    "initial_rss_bytes": 268021760,
+    "peak_rss_bytes": 1248702464,
+    "latency": {
+      "query_embedding": {
+        "p50_ms": 38.74110000015207,
+        "p95_ms": 51.05205000058959,
+        "p99_ms": 69.95131199934804,
+        "n": 500
+      },
+      "faiss_search": {
+        "p50_ms": 0.8137499999065767,
+        "p95_ms": 1.0677749997284987,
+        "p99_ms": 1.2616270006492412,
+        "n": 500
+      },
+      "total_retrieval": {
+        "p50_ms": 39.529749999928754,
+        "p95_ms": 51.9106100000954,
+        "p99_ms": 70.96871399992779,
+        "n": 500
+      }
+    }
+  },
+  "multilingual-e5-base": {
+    "model_id": "intfloat/multilingual-e5-base",
+    "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "dimension": 768,
+    "model_size_bytes": 1156689025,
+    "index_bytes": 16502784,
+    "cold_load_seconds": 2.223144200000206,
+    "corpus_encoding_seconds": 1710.2985244000001,
+    "corpus_chunks_per_second": 3.140972130514223,
+    "initial_rss_bytes": 267898880,
+    "peak_rss_bytes": 2924191744,
+    "latency": {
+      "query_embedding": {
+        "p50_ms": 91.45454999998037,
+        "p95_ms": 114.00102999978115,
+        "p99_ms": 141.81919699891293,
+        "n": 500
+      },
+      "faiss_search": {
+        "p50_ms": 1.4417999991565011,
+        "p95_ms": 1.8765249987154675,
+        "p99_ms": 2.0747919998757425,
+        "n": 500
+      },
+      "total_retrieval": {
+        "p50_ms": 92.82104999965668,
+        "p95_ms": 115.42395000087707,
+        "p99_ms": 143.65477099934648,
+        "n": 500
+      }
+    }
+  },
+  "bge-m3": {
+    "status": "excluded_technical_infeasibility",
+    "model_key": "bge-m3",
+    "model_id": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "license": "mit",
+    "protocol": "symmetric_dense",
+    "query_transform": "identity",
+    "passage_transform": "identity",
+    "dimension": 1024,
+    "model_size_bytes": 2315486330,
+    "index_bytes_if_completed": 22003712,
+    "cold_load_seconds": 5.844587000001411,
+    "rss_after_load_bytes": 2767577088,
+    "completed_corpus_batches": 1,
+    "total_corpus_batches": 168,
+    "first_batch_seconds": 291.1,
+    "projected_corpus_encoding_seconds": 48904.8,
+    "reason": "The first 32-chunk CPU batch required 291.10 seconds with the documented 8192-token dense encoder. A linear projection is 13.6 hours for corpus encoding alone, before 500-query latency measurement. The run was stopped as unreliable under the fixed local-machine constraints; no retrieval-quality result was inspected or fabricated."
+  }
+}

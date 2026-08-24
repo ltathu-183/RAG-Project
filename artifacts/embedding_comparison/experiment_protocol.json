@@ -1,0 +1,37 @@
+{
+  "status": "predeclared_before_challenger_results",
+  "created_date": "2026-08-24",
+  "selection_data": "development only",
+  "protected_final_policy": "Never load a query whose split is final during comparison, threshold tuning, transitions, or challenger governance evaluation.",
+  "fixed_design": {
+    "chunk_size_words": 256,
+    "overlap_words": 64,
+    "top_k": 10,
+    "index": "FAISS IndexFlatIP",
+    "normalization": true,
+    "dense_only": true
+  },
+  "primary_metrics_in_order": [
+    "Vietnamese chunk Recall@5",
+    "cross-lingual chunk Recall@5",
+    "overall MRR",
+    "overall chunk Recall@5"
+  ],
+  "promotion_rule": {
+    "vietnamese_recall_at_5_min_absolute_gain": 0.05,
+    "cross_lingual_recall_at_5_min_absolute_gain": 0.05,
+    "english_recall_at_5_max_absolute_loss": 0.03,
+    "overall_mrr_max_absolute_loss": 0.01,
+    "maximum_warm_total_p95_ms": 500.0,
+    "maximum_peak_rss_bytes": 8589934592,
+    "tie_rule": "Prefer the smallest and fastest qualifying model when quality is effectively tied (all primary-metric differences <= 0.02).",
+    "inference_rule": "Point estimates must pass every gate; bootstrap intervals describe uncertainty and do not override a failed gate."
+  },
+  "abstention_objective": {
+    "threshold_grid": "all unique development top-1 scores plus endpoints",
+    "primary": "maximize balanced accuracy over answerable acceptance and unanswerable rejection",
+    "ties": ["lower false acceptance rate", "lower false rejection rate", "higher threshold"]
+  },
+  "bootstrap": {"resamples": 10000, "seed": 20260824, "interval": 0.95},
+  "runtime": {"torch_threads": 4, "interop_threads": 1, "warm_query_runs": 500, "warmup_runs": 20, "batch_size": 32}
+}

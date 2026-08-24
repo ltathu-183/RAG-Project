@@ -1,0 +1,11 @@
+{
+  "recorded_before_challenger_results": true,
+  "sha256": {
+    "artifacts/evaluation/public_finance_final.json": "b534aa60d7fa64494ab063cc48219684861d63c446c2c55ca9f7f28862528317",
+    "artifacts/evaluation/public_finance_frozen_config.json": "eb1090048cbf4c2a864ff32feeb52737c11c5e90dc28c69870dd95798591d21c",
+    "evaluation/public_finance_queries.jsonl": "9f197c5401a12a9df69c93f0bbea1e5e26376ede9167ecb25fbe88376da9f634",
+    "evaluation/public_finance_split.json": "054163f5818b782f0dad3d81f169cf5747fb2918e9b484d1b3419d876dd72e4f",
+    "evaluation/public_finance_corpus/chunks.jsonl": "cc22c794886e8f9e13a0113a1e2099c87c12765fbc7b58616001788c14f15efc",
+    "evaluation/public_finance_corpus/manifest.resolved.json": "3358ebc3b5d9120e0a09103c276404ac47422b0bc6c3a8184920eff16aab761b"
+  }
+}

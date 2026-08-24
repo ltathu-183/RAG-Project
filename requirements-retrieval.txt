@@ -1,0 +1,22 @@
+# Minimal Python 3.11 CPU environment for application tests and neural/FAISS evaluation.
+numpy==1.26.4
+torch==2.2.2
+sentence-transformers==3.0.1
+transformers==4.41.2
+faiss-cpu==1.8.0.post1
+langchain-core==0.3.80
+langchain==0.3.27
+langchain-community==0.3.31
+langchain-huggingface==0.3.1
+langchain-text-splitters==0.3.11
+aiofiles==24.1.0
+fastapi==0.115.14
+google-genai==1.26.0
+loguru==0.7.3
+prometheus-client==0.22.1
+pydantic-settings==2.10.1
+pypdf==5.9.0
+python-multipart==0.0.20
+pytest==8.4.1
+pytest-asyncio==1.1.0
+psutil==7.0.0

@@ -1,0 +1,40 @@
+{
+  "status": "predeclared_before_source_collection_and_model_execution",
+  "created_date": "2026-08-25",
+  "scientific_question": "Does frozen multilingual E5 provide materially better bilingual public-finance retrieval than frozen all-MiniLM on genuinely unseen queries and predominantly unseen source documents?",
+  "one_shot_policy": "Create and freeze one new holdout before either model runs. Run E5 once and MiniLM once. Never tune on or rerun this holdout after results exist.",
+  "primary_metric": "answerable chunk Recall@5",
+  "secondary_metrics": ["MRR", "document Recall@5", "nDCG@5", "Vietnamese Recall@5", "cross-lingual Recall@5", "English Recall@5", "abstention correctness", "false rejection", "retrieval latency"],
+  "frozen_system": {
+    "e5_model": "intfloat/multilingual-e5-base",
+    "e5_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "e5_query_transform": "query: <text>",
+    "e5_passage_transform": "passage: <text>",
+    "e5_threshold": 0.8610537052154541,
+    "baseline_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "baseline_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "chunk_size_words": 256,
+    "overlap_words": 64,
+    "top_k": 10,
+    "faiss_index": "IndexFlatIP",
+    "normalization": true,
+    "retrieval": "dense only"
+  },
+  "confirmation_rule": {
+    "overall_recall_at_5_min_e5_advantage": 0.08,
+    "multilingual_requirement": "Vietnamese or cross-lingual Recall@5 advantage >= 0.10 and neither subgroup loses more than 0.05",
+    "english_recall_at_5_max_e5_loss": 0.05,
+    "e5_correct_abstention_min": 0.80,
+    "e5_false_acceptance_max": 0.20,
+    "e5_answerable_coverage_min": 0.70,
+    "e5_total_retrieval_p95_ms_max": 500.0,
+    "e5_peak_rss_bytes_max": 8589934592,
+    "confirmed": "All gates pass.",
+    "partially_generalizes": "E5 has positive overall Recall@5 advantage and multilingual benefit but one or more non-catastrophic confirmation gates fail.",
+    "does_not_generalize": "E5 has no positive overall Recall@5 advantage or shows catastrophic English/multilingual regression.",
+    "insufficient_data": "Post-freeze defects make the primary comparison uninterpretable."
+  },
+  "bootstrap": {"paired_resamples": 10000, "seed": 20260825, "confidence_interval": 0.95},
+  "holdout_targets": {"sources_min": 8, "sources_max": 15, "queries_min": 60, "queries_max": 100, "vietnamese_min": 20, "cross_lingual_min": 10, "english_min": 15, "table_numeric_min": 10, "unanswerable_min": 8, "unanswerable_max": 15},
+  "prohibitions": ["model selection", "threshold tuning", "query translation", "reranking", "BM25 or hybrid", "chunking changes", "label changes after retrieval", "query removal after retrieval"]
+}

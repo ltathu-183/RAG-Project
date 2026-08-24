@@ -1,0 +1,13 @@
+{
+  "dataset_version": "public-finance-v1.0.0",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "chunk_size_words": 256,
+  "overlap_words": 64,
+  "top_k": 10,
+  "similarity_threshold": 0.625,
+  "normalization": true,
+  "faiss_index": "IndexFlatIP",
+  "authorization_filter": "public scope before result acceptance",
+  "development_artifact_sha256": "a5eeccb24ee7d5860643a7c096f5d8a4a176706b80f3ea283373b4fe79999e9f"
+}

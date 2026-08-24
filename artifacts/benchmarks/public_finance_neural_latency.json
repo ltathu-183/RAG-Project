@@ -1,0 +1,103 @@
+{
+  "scope": "actual single-query CPU path: MiniLM encode + FAISS IndexFlatIP + in-memory metadata authorization filter; excludes LLM/API/SQLite because evaluation metadata is memory-resident",
+  "cold_embedding_ms": 3255.9656999983417,
+  "warmup": 20,
+  "runs": 1000,
+  "embedding_ms": {
+    "mean": 51.71270340006595,
+    "p50": 47.76144999959797,
+    "p95": 72.23996000047919,
+    "p99": 169.6148329986681,
+    "n": 1000
+  },
+  "faiss_search_ms": {
+    "mean": 1.0924862000065332,
+    "p50": 1.0187000007135794,
+    "p95": 1.4115599989963807,
+    "p99": 2.105163002270273,
+    "n": 1000
+  },
+  "metadata_authorization_ms": {
+    "mean": 0.07668930002546404,
+    "p50": 0.06990000110818073,
+    "p95": 0.09061500204552429,
+    "p99": 0.12767300027917367,
+    "n": 1000
+  },
+  "total_retrieval_ms": {
+    "mean": 52.88760279998314,
+    "p50": 48.993000000336906,
+    "p95": 73.54686500257229,
+    "p99": 170.9241650013064,
+    "n": 1000
+  },
+  "scaling": [
+    {
+      "chunks": 250,
+      "index_vector_bytes": 384000,
+      "process_rss_bytes": 463687680,
+      "faiss_search_ms": {
+        "mean": 0.03976319992216304,
+        "p50": 0.03749999814317562,
+        "p95": 0.04020000051241368,
+        "p99": 0.06773799890652295,
+        "n": 1000
+      }
+    },
+    {
+      "chunks": 500,
+      "index_vector_bytes": 768000,
+      "process_rss_bytes": 464089088,
+      "faiss_search_ms": {
+        "mean": 0.06714379988625296,
+        "p50": 0.06269999721553177,
+        "p95": 0.08143000140989895,
+        "p99": 0.1124039973365143,
+        "n": 1000
+      }
+    },
+    {
+      "chunks": 1000,
+      "index_vector_bytes": 1536000,
+      "process_rss_bytes": 465629184,
+      "faiss_search_ms": {
+        "mean": 0.12568249997275416,
+        "p50": 0.11480000102892518,
+        "p95": 0.1764400007232325,
+        "p99": 0.22001999812346182,
+        "n": 1000
+      }
+    },
+    {
+      "chunks": 5372,
+      "index_vector_bytes": 8251392,
+      "process_rss_bytes": 472342528,
+      "faiss_search_ms": {
+        "mean": 1.0971186999304336,
+        "p50": 1.048649999574991,
+        "p95": 1.365070000065316,
+        "p99": 1.662781998747959,
+        "n": 1000
+      }
+    }
+  ],
+  "corpus": {
+    "documents": 20,
+    "chunks": 5372,
+    "dimension": 384
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "threads": 4,
+  "environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "ram_bytes": 17019256832,
+    "gpu": null,
+    "faiss": "1.8.0",
+    "torch": "2.2.2+cpu"
+  },
+  "created_at": "2026-08-23T16:35:29.074807+00:00"
+}

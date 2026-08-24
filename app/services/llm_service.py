@@ -35,3 +35,7 @@ class LLMService:
                     logger.error(f"Lỗi Gemini: {str(e)}")
                     raise e
         raise Exception("Gemini thất bại sau nhiều lần thử.")
+    def is_ready(self) -> bool:
+        """Health check — returns True if the Gemini client is initialised."""        
+        return self.gemini_client is not None
+

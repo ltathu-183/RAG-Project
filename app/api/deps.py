@@ -20,7 +20,7 @@ def get_document_service() -> DocumentService:
     return _ds
 def get_vector_service() -> VectorService:
     global _vs
-    if _vs is None: _vs = VectorService(db_path=settings.VECTOR_DB_PATH, embedding_model=settings.EMBEDDING_MODEL)
+    if _vs is None: _vs = VectorService(db_path=settings.VECTOR_DB_PATH, embedding_model=settings.EMBEDDING_MODEL, metadata_db_path=f"{settings.METADATA_PATH}/metadata.db")
     return _vs
 def get_llm_service():
     global _llm

@@ -1,0 +1,1550 @@
+{
+  "backend": "stdlib_tfidf_cosine_baseline",
+  "threshold": 0.1,
+  "sample_count": 125,
+  "answerable_count": 120,
+  "unanswerable_count": 5,
+  "recall@1": 1.0,
+  "recall@3": 1.0,
+  "recall@5": 1.0,
+  "mrr": 1.0,
+  "answerable_abstention_rate": 0.0,
+  "unanswerable_false_answer_rate": 0.8,
+  "unanswerable_correct_abstention_rate": 0.19999999999999996,
+  "created_at": "2026-08-23T14:24:43.543123+00:00",
+  "predictions": [
+    {
+      "id": "q01-1",
+      "retrieved": [
+        "policy-01#0"
+      ],
+      "scores": [
+        0.818127
+      ]
+    },
+    {
+      "id": "q01-2",
+      "retrieved": [
+        "policy-01#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808337,
+        0.109313
+      ]
+    },
+    {
+      "id": "q01-3",
+      "retrieved": [
+        "policy-01#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830686,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q02-1",
+      "retrieved": [
+        "policy-02#0"
+      ],
+      "scores": [
+        0.817813
+      ]
+    },
+    {
+      "id": "q02-2",
+      "retrieved": [
+        "policy-02#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808027,
+        0.109313
+      ]
+    },
+    {
+      "id": "q02-3",
+      "retrieved": [
+        "policy-02#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830367,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q03-1",
+      "retrieved": [
+        "policy-03#0"
+      ],
+      "scores": [
+        0.818127
+      ]
+    },
+    {
+      "id": "q03-2",
+      "retrieved": [
+        "policy-03#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808337,
+        0.109313
+      ]
+    },
+    {
+      "id": "q03-3",
+      "retrieved": [
+        "policy-03#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830686,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q04-1",
+      "retrieved": [
+        "policy-04#0",
+        "policy-29#0",
+        "policy-34#0"
+      ],
+      "scores": [
+        0.788677,
+        0.411744,
+        0.408153
+      ]
+    },
+    {
+      "id": "q04-2",
+      "retrieved": [
+        "policy-04#0",
+        "policy-29#0",
+        "policy-34#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.777653,
+        0.418073,
+        0.414427,
+        0.119381
+      ]
+    },
+    {
+      "id": "q04-3",
+      "retrieved": [
+        "policy-04#0",
+        "policy-29#0",
+        "policy-34#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.8036,
+        0.437951,
+        0.434132,
+        0.136443,
+        0.11286
+      ]
+    },
+    {
+      "id": "q05-1",
+      "retrieved": [
+        "policy-05#0"
+      ],
+      "scores": [
+        0.818127
+      ]
+    },
+    {
+      "id": "q05-2",
+      "retrieved": [
+        "policy-05#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808337,
+        0.109313
+      ]
+    },
+    {
+      "id": "q05-3",
+      "retrieved": [
+        "policy-05#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830686,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q06-1",
+      "retrieved": [
+        "policy-06#0"
+      ],
+      "scores": [
+        0.817813
+      ]
+    },
+    {
+      "id": "q06-2",
+      "retrieved": [
+        "policy-06#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808027,
+        0.109313
+      ]
+    },
+    {
+      "id": "q06-3",
+      "retrieved": [
+        "policy-06#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830367,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q07-1",
+      "retrieved": [
+        "policy-07#0",
+        "policy-15#0",
+        "policy-36#0"
+      ],
+      "scores": [
+        0.794857,
+        0.358495,
+        0.355228
+      ]
+    },
+    {
+      "id": "q07-2",
+      "retrieved": [
+        "policy-07#0",
+        "policy-15#0",
+        "policy-36#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.784067,
+        0.368092,
+        0.364738,
+        0.117391
+      ]
+    },
+    {
+      "id": "q07-3",
+      "retrieved": [
+        "policy-07#0",
+        "policy-15#0",
+        "policy-36#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.809302,
+        0.387039,
+        0.383513,
+        0.134097,
+        0.11092
+      ]
+    },
+    {
+      "id": "q08-1",
+      "retrieved": [
+        "policy-08#0"
+      ],
+      "scores": [
+        0.740884
+      ]
+    },
+    {
+      "id": "q08-2",
+      "retrieved": [
+        "policy-08#0",
+        "policy-26#0",
+        "policy-33#0",
+        "policy-04#0",
+        "policy-15#0"
+      ],
+      "scores": [
+        0.726397,
+        0.158189,
+        0.117719,
+        0.110031,
+        0.109672
+      ]
+    },
+    {
+      "id": "q08-3",
+      "retrieved": [
+        "policy-08#0",
+        "policy-11#0",
+        "policy-26#0",
+        "policy-33#0",
+        "policy-04#0"
+      ],
+      "scores": [
+        0.762835,
+        0.142346,
+        0.137672,
+        0.131723,
+        0.12312
+      ]
+    },
+    {
+      "id": "q09-1",
+      "retrieved": [
+        "policy-09#0"
+      ],
+      "scores": [
+        0.824555
+      ]
+    },
+    {
+      "id": "q09-2",
+      "retrieved": [
+        "policy-09#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814689,
+        0.109313
+      ]
+    },
+    {
+      "id": "q09-3",
+      "retrieved": [
+        "policy-09#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.837213,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q10-1",
+      "retrieved": [
+        "policy-10#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q10-2",
+      "retrieved": [
+        "policy-10#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q10-3",
+      "retrieved": [
+        "policy-10#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q11-1",
+      "retrieved": [
+        "policy-11#0"
+      ],
+      "scores": [
+        0.831871
+      ]
+    },
+    {
+      "id": "q11-2",
+      "retrieved": [
+        "policy-11#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.821829,
+        0.121404
+      ]
+    },
+    {
+      "id": "q11-3",
+      "retrieved": [
+        "policy-11#0",
+        "policy-08#0",
+        "policy-26#0",
+        "policy-33#0"
+      ],
+      "scores": [
+        0.844631,
+        0.13321,
+        0.106568,
+        0.101963
+      ]
+    },
+    {
+      "id": "q12-1",
+      "retrieved": [
+        "policy-12#0",
+        "policy-22#0"
+      ],
+      "scores": [
+        0.811075,
+        0.391308
+      ]
+    },
+    {
+      "id": "q12-2",
+      "retrieved": [
+        "policy-12#0",
+        "policy-22#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.800614,
+        0.399116,
+        0.114015
+      ]
+    },
+    {
+      "id": "q12-3",
+      "retrieved": [
+        "policy-12#0",
+        "policy-22#0",
+        "policy-08#0",
+        "policy-11#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.824824,
+        0.417504,
+        0.130127,
+        0.107635,
+        0.10121
+      ]
+    },
+    {
+      "id": "q13-1",
+      "retrieved": [
+        "policy-13#0",
+        "policy-31#0"
+      ],
+      "scores": [
+        0.811412,
+        0.39147
+      ]
+    },
+    {
+      "id": "q13-2",
+      "retrieved": [
+        "policy-13#0",
+        "policy-31#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.800947,
+        0.399282,
+        0.114015
+      ]
+    },
+    {
+      "id": "q13-3",
+      "retrieved": [
+        "policy-13#0",
+        "policy-31#0",
+        "policy-08#0",
+        "policy-11#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.825167,
+        0.417677,
+        0.130127,
+        0.107635,
+        0.10121
+      ]
+    },
+    {
+      "id": "q14-1",
+      "retrieved": [
+        "policy-14#0",
+        "policy-33#0"
+      ],
+      "scores": [
+        0.834051,
+        0.156299
+      ]
+    },
+    {
+      "id": "q14-2",
+      "retrieved": [
+        "policy-14#0",
+        "policy-33#0",
+        "policy-26#0",
+        "policy-15#0",
+        "policy-07#0"
+      ],
+      "scores": [
+        0.82465,
+        0.17576,
+        0.105742,
+        0.10171,
+        0.100826
+      ]
+    },
+    {
+      "id": "q14-3",
+      "retrieved": [
+        "policy-14#0",
+        "policy-33#0",
+        "policy-11#0",
+        "policy-08#0",
+        "policy-15#0"
+      ],
+      "scores": [
+        0.845902,
+        0.190749,
+        0.128763,
+        0.120439,
+        0.114903
+      ]
+    },
+    {
+      "id": "q15-1",
+      "retrieved": [
+        "policy-15#0",
+        "policy-07#0",
+        "policy-36#0"
+      ],
+      "scores": [
+        0.801823,
+        0.35538,
+        0.355228
+      ]
+    },
+    {
+      "id": "q15-2",
+      "retrieved": [
+        "policy-15#0",
+        "policy-07#0",
+        "policy-36#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.790938,
+        0.364894,
+        0.364738,
+        0.117391
+      ]
+    },
+    {
+      "id": "q15-3",
+      "retrieved": [
+        "policy-15#0",
+        "policy-07#0",
+        "policy-36#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.816394,
+        0.383677,
+        0.383513,
+        0.134097,
+        0.11092
+      ]
+    },
+    {
+      "id": "q16-1",
+      "retrieved": [
+        "policy-16#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q16-2",
+      "retrieved": [
+        "policy-16#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q16-3",
+      "retrieved": [
+        "policy-16#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q17-1",
+      "retrieved": [
+        "policy-17#0"
+      ],
+      "scores": [
+        0.824555
+      ]
+    },
+    {
+      "id": "q17-2",
+      "retrieved": [
+        "policy-17#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814689,
+        0.109313
+      ]
+    },
+    {
+      "id": "q17-3",
+      "retrieved": [
+        "policy-17#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.837213,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q18-1",
+      "retrieved": [
+        "policy-18#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q18-2",
+      "retrieved": [
+        "policy-18#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q18-3",
+      "retrieved": [
+        "policy-18#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q19-1",
+      "retrieved": [
+        "policy-19#0"
+      ],
+      "scores": [
+        0.824555
+      ]
+    },
+    {
+      "id": "q19-2",
+      "retrieved": [
+        "policy-19#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814689,
+        0.109313
+      ]
+    },
+    {
+      "id": "q19-3",
+      "retrieved": [
+        "policy-19#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.837213,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q20-1",
+      "retrieved": [
+        "policy-20#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q20-2",
+      "retrieved": [
+        "policy-20#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q20-3",
+      "retrieved": [
+        "policy-20#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q21-1",
+      "retrieved": [
+        "policy-21#0"
+      ],
+      "scores": [
+        0.824555
+      ]
+    },
+    {
+      "id": "q21-2",
+      "retrieved": [
+        "policy-21#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814689,
+        0.109313
+      ]
+    },
+    {
+      "id": "q21-3",
+      "retrieved": [
+        "policy-21#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.837213,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q22-1",
+      "retrieved": [
+        "policy-22#0",
+        "policy-12#0"
+      ],
+      "scores": [
+        0.811075,
+        0.391308
+      ]
+    },
+    {
+      "id": "q22-2",
+      "retrieved": [
+        "policy-22#0",
+        "policy-12#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.800614,
+        0.399116,
+        0.114015
+      ]
+    },
+    {
+      "id": "q22-3",
+      "retrieved": [
+        "policy-22#0",
+        "policy-12#0",
+        "policy-08#0",
+        "policy-11#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.824824,
+        0.417504,
+        0.130127,
+        0.107635,
+        0.10121
+      ]
+    },
+    {
+      "id": "q23-1",
+      "retrieved": [
+        "policy-23#0"
+      ],
+      "scores": [
+        0.824555
+      ]
+    },
+    {
+      "id": "q23-2",
+      "retrieved": [
+        "policy-23#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814689,
+        0.109313
+      ]
+    },
+    {
+      "id": "q23-3",
+      "retrieved": [
+        "policy-23#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.837213,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q24-1",
+      "retrieved": [
+        "policy-24#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q24-2",
+      "retrieved": [
+        "policy-24#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q24-3",
+      "retrieved": [
+        "policy-24#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q25-1",
+      "retrieved": [
+        "policy-25#0"
+      ],
+      "scores": [
+        0.824555
+      ]
+    },
+    {
+      "id": "q25-2",
+      "retrieved": [
+        "policy-25#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814689,
+        0.109313
+      ]
+    },
+    {
+      "id": "q25-3",
+      "retrieved": [
+        "policy-25#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.837213,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q26-1",
+      "retrieved": [
+        "policy-26#0"
+      ],
+      "scores": [
+        0.740884
+      ]
+    },
+    {
+      "id": "q26-2",
+      "retrieved": [
+        "policy-26#0",
+        "policy-08#0",
+        "policy-33#0",
+        "policy-04#0",
+        "policy-15#0"
+      ],
+      "scores": [
+        0.73066,
+        0.118045,
+        0.112944,
+        0.105568,
+        0.105224
+      ]
+    },
+    {
+      "id": "q26-3",
+      "retrieved": [
+        "policy-26#0",
+        "policy-08#0",
+        "policy-11#0",
+        "policy-33#0",
+        "policy-04#0"
+      ],
+      "scores": [
+        0.760572,
+        0.179687,
+        0.148629,
+        0.137538,
+        0.128555
+      ]
+    },
+    {
+      "id": "q27-1",
+      "retrieved": [
+        "policy-27#0"
+      ],
+      "scores": [
+        0.824555
+      ]
+    },
+    {
+      "id": "q27-2",
+      "retrieved": [
+        "policy-27#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814689,
+        0.109313
+      ]
+    },
+    {
+      "id": "q27-3",
+      "retrieved": [
+        "policy-27#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.837213,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q28-1",
+      "retrieved": [
+        "policy-28#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q28-2",
+      "retrieved": [
+        "policy-28#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q28-3",
+      "retrieved": [
+        "policy-28#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q29-1",
+      "retrieved": [
+        "policy-29#0",
+        "policy-04#0"
+      ],
+      "scores": [
+        0.811412,
+        0.401573
+      ]
+    },
+    {
+      "id": "q29-2",
+      "retrieved": [
+        "policy-29#0",
+        "policy-04#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.800947,
+        0.409587,
+        0.114015
+      ]
+    },
+    {
+      "id": "q29-3",
+      "retrieved": [
+        "policy-29#0",
+        "policy-04#0",
+        "policy-08#0",
+        "policy-11#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.825167,
+        0.428456,
+        0.130127,
+        0.107635,
+        0.10121
+      ]
+    },
+    {
+      "id": "q30-1",
+      "retrieved": [
+        "policy-30#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q30-2",
+      "retrieved": [
+        "policy-30#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q30-3",
+      "retrieved": [
+        "policy-30#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q31-1",
+      "retrieved": [
+        "policy-31#0",
+        "policy-13#0"
+      ],
+      "scores": [
+        0.811412,
+        0.39147
+      ]
+    },
+    {
+      "id": "q31-2",
+      "retrieved": [
+        "policy-31#0",
+        "policy-13#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.800947,
+        0.399282,
+        0.114015
+      ]
+    },
+    {
+      "id": "q31-3",
+      "retrieved": [
+        "policy-31#0",
+        "policy-13#0",
+        "policy-08#0",
+        "policy-11#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.825167,
+        0.417677,
+        0.130127,
+        0.107635,
+        0.10121
+      ]
+    },
+    {
+      "id": "q32-1",
+      "retrieved": [
+        "policy-32#0"
+      ],
+      "scores": [
+        0.824234
+      ]
+    },
+    {
+      "id": "q32-2",
+      "retrieved": [
+        "policy-32#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.814371,
+        0.109313
+      ]
+    },
+    {
+      "id": "q32-3",
+      "retrieved": [
+        "policy-32#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.836887,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q33-1",
+      "retrieved": [
+        "policy-33#0",
+        "policy-14#0",
+        "policy-15#0",
+        "policy-07#0",
+        "policy-31#0"
+      ],
+      "scores": [
+        0.766714,
+        0.13796,
+        0.107126,
+        0.106195,
+        0.104773
+      ]
+    },
+    {
+      "id": "q33-2",
+      "retrieved": [
+        "policy-33#0",
+        "policy-14#0",
+        "policy-26#0",
+        "policy-15#0",
+        "policy-07#0"
+      ],
+      "scores": [
+        0.751347,
+        0.157267,
+        0.135905,
+        0.130723,
+        0.129587
+      ]
+    },
+    {
+      "id": "q33-3",
+      "retrieved": [
+        "policy-33#0",
+        "policy-14#0",
+        "policy-11#0",
+        "policy-08#0",
+        "policy-15#0"
+      ],
+      "scores": [
+        0.783563,
+        0.174788,
+        0.166858,
+        0.156072,
+        0.148899
+      ]
+    },
+    {
+      "id": "q34-1",
+      "retrieved": [
+        "policy-34#0",
+        "policy-04#0"
+      ],
+      "scores": [
+        0.804337,
+        0.401573
+      ]
+    },
+    {
+      "id": "q34-2",
+      "retrieved": [
+        "policy-34#0",
+        "policy-04#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.793963,
+        0.409587,
+        0.114015
+      ]
+    },
+    {
+      "id": "q34-3",
+      "retrieved": [
+        "policy-34#0",
+        "policy-04#0",
+        "policy-08#0",
+        "policy-11#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.817971,
+        0.428456,
+        0.130127,
+        0.107635,
+        0.10121
+      ]
+    },
+    {
+      "id": "q35-1",
+      "retrieved": [
+        "policy-35#0"
+      ],
+      "scores": [
+        0.818127
+      ]
+    },
+    {
+      "id": "q35-2",
+      "retrieved": [
+        "policy-35#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808337,
+        0.109313
+      ]
+    },
+    {
+      "id": "q35-3",
+      "retrieved": [
+        "policy-35#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830686,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q36-1",
+      "retrieved": [
+        "policy-36#0",
+        "policy-15#0",
+        "policy-07#0"
+      ],
+      "scores": [
+        0.794517,
+        0.358495,
+        0.35538
+      ]
+    },
+    {
+      "id": "q36-2",
+      "retrieved": [
+        "policy-36#0",
+        "policy-15#0",
+        "policy-07#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.783732,
+        0.368092,
+        0.364894,
+        0.117391
+      ]
+    },
+    {
+      "id": "q36-3",
+      "retrieved": [
+        "policy-36#0",
+        "policy-15#0",
+        "policy-07#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.808956,
+        0.387039,
+        0.383677,
+        0.134097,
+        0.11092
+      ]
+    },
+    {
+      "id": "q37-1",
+      "retrieved": [
+        "policy-37#0"
+      ],
+      "scores": [
+        0.818127
+      ]
+    },
+    {
+      "id": "q37-2",
+      "retrieved": [
+        "policy-37#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808337,
+        0.109313
+      ]
+    },
+    {
+      "id": "q37-3",
+      "retrieved": [
+        "policy-37#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830686,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q38-1",
+      "retrieved": [
+        "policy-38#0"
+      ],
+      "scores": [
+        0.817813
+      ]
+    },
+    {
+      "id": "q38-2",
+      "retrieved": [
+        "policy-38#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808027,
+        0.109313
+      ]
+    },
+    {
+      "id": "q38-3",
+      "retrieved": [
+        "policy-38#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830367,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q39-1",
+      "retrieved": [
+        "policy-39#0"
+      ],
+      "scores": [
+        0.818127
+      ]
+    },
+    {
+      "id": "q39-2",
+      "retrieved": [
+        "policy-39#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808337,
+        0.109313
+      ]
+    },
+    {
+      "id": "q39-3",
+      "retrieved": [
+        "policy-39#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830686,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "q40-1",
+      "retrieved": [
+        "policy-40#0"
+      ],
+      "scores": [
+        0.817813
+      ]
+    },
+    {
+      "id": "q40-2",
+      "retrieved": [
+        "policy-40#0",
+        "policy-26#0"
+      ],
+      "scores": [
+        0.808027,
+        0.109313
+      ]
+    },
+    {
+      "id": "q40-3",
+      "retrieved": [
+        "policy-40#0",
+        "policy-08#0",
+        "policy-11#0"
+      ],
+      "scores": [
+        0.830367,
+        0.124614,
+        0.103075
+      ]
+    },
+    {
+      "id": "u01",
+      "retrieved": [
+        "policy-26#0",
+        "policy-08#0",
+        "policy-33#0",
+        "policy-04#0",
+        "policy-15#0"
+      ],
+      "scores": [
+        0.239267,
+        0.239267,
+        0.228928,
+        0.213977,
+        0.213279
+      ]
+    },
+    {
+      "id": "u02",
+      "retrieved": [],
+      "scores": []
+    },
+    {
+      "id": "u03",
+      "retrieved": [
+        "policy-24#0"
+      ],
+      "scores": [
+        0.608229
+      ]
+    },
+    {
+      "id": "u04",
+      "retrieved": [
+        "policy-26#0",
+        "policy-08#0",
+        "policy-33#0",
+        "policy-04#0",
+        "policy-15#0"
+      ],
+      "scores": [
+        0.169188,
+        0.169188,
+        0.161877,
+        0.151305,
+        0.150811
+      ]
+    },
+    {
+      "id": "u05",
+      "retrieved": [
+        "policy-26#0",
+        "policy-08#0",
+        "policy-33#0",
+        "policy-04#0",
+        "policy-15#0"
+      ],
+      "scores": [
+        0.169188,
+        0.169188,
+        0.161877,
+        0.151305,
+        0.150811
+      ]
+    }
+  ]
+}

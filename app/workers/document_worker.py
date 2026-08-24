@@ -24,6 +24,7 @@ class DocumentWorker:
         logger.info(f"Worker {worker_id} started")
         batch: List[Document] = []
         BATCH = 100
+        filename = None  # Fix: initialize before try block to avoid UnboundLocalError
         while self._running:
             try:
                 filename = await self.queue_manager.pop_file()
@@ -32,12 +33,16 @@ class DocumentWorker:
                     continue
                 logger.info(f"[W{worker_id}] Processing: {filename}")
                 self.document_service.metadata.upsert_document(filename, "processing")
+                document_chunks = 0
                 async for doc in self.document_service.process_single_file_stream(filename):
+                    document_chunks += 1
                     batch.append(doc)
                     if len(batch) >= BATCH:
                         added = await self.vector_service.add_documents(batch)
                         self._metrics["chunks_indexed"] += added
                         batch.clear()
+                if document_chunks == 0:
+                    raise ValueError("document produced no indexable text")
                 if batch:
                     added = await self.vector_service.add_documents(batch)
                     self._metrics["chunks_indexed"] += added
@@ -53,10 +58,15 @@ class DocumentWorker:
             except Exception as e:
                 logger.exception(f"[W{worker_id}] Error: {e}")
                 self._metrics["errors"] += 1
-                self.document_service.metadata.upsert_document(
-                    filename if 'filename' in locals() else "unknown", "failed", str(e)
-                )
-                await asyncio.sleep(30)
+                if filename:
+                    # Fix: always track failed files properly + mark_failed to prevent infinite retry loops
+                    self.document_service.metadata.upsert_document(filename, "failed", str(e))
+                    await self.queue_manager.mark_failed(
+                        filename, str(e), max_retries=settings.MAX_RETRIES,
+                        base_delay_min=settings.RETRY_BASE_DELAY_MIN,
+                    )
+                batch.clear()
+                await asyncio.sleep(min(settings.WORKER_INTERVAL_SECONDS, 30))
 
     async def stop(self):
         logger.info("Stopping workers...")

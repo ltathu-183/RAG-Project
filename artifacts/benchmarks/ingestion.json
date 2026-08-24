@@ -1,0 +1,11 @@
+{
+  "benchmark_scope": "synthetic text tokenization only; excludes parsing, neural embedding, and FAISS update",
+  "documents_processed": 40000,
+  "chunks_processed": 40000,
+  "documents_per_minute": 1664585.7033447772,
+  "chunks_per_second": 27743.095055746286,
+  "elapsed_seconds": 1.4418002000002161,
+  "iterations": 1000,
+  "python": "3.11.0",
+  "created_at": "2026-08-23T14:41:51.845556+00:00"
+}
